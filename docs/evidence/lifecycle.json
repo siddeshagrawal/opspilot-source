@@ -1,0 +1,10 @@
+{
+  "mode": "actual_localhost_HTTP_with_mocked_GitHub",
+  "workflow_id": "0551bde9-a275-44c2-a8ef-d8393f4421e4",
+  "mock_issue": 7,
+  "sync_state": "closed",
+  "reviewer_get": 200,
+  "reviewer_post": 403,
+  "real_external_writes": 0,
+  "live_model_calls": 0
+}

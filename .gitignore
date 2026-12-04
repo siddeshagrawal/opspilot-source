@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.venv/
+.python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.pytest-tmp*/
+*.egg-info/
+*.db*
+*.sqlite*
+data/
+data-*/
+logs/
+*.log
+dist/
+build/
+artifacts/
+.coverage
+htmlcov/
+vector_indexes/
+
+# Runtime deployment secrets and quiesced backup archives
+deploy/*.local
+backups/

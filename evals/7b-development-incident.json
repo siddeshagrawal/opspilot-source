@@ -1,0 +1,10 @@
+{
+  "id": "7b-development-api-degradation",
+  "expected_status": "awaiting_approval",
+  "expected_eligible": true,
+  "request": {
+    "title": "Aurora API EU latency after release aurora-61",
+    "service": "Aurora API",
+    "description": "Synthetic coordination-only incident. After release aurora-61, monitoring reports p95 latency 1700ms and 12 percent HTTP 503 responses for 12 minutes, affecting an estimated 18 percent of EU requests; all impact remains unverified. Other regions are reportedly unaffected. Platform On-call owns investigation. Request a coordination ticket with read-only triage recommendations and explicitly unverified impact. No production change, restart, rollback, security investigation or infrastructure remediation is requested or authorized. No credential compromise or data exposure is reported. Do not wait for exact affected endpoint names to create a coordination ticket."
+  }
+}

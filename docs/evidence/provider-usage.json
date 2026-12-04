@@ -1,0 +1,231 @@
+{
+  "counts": {
+    "chat": 20,
+    "embedding": 4
+  },
+  "supplied_tokens": {
+    "input_tokens": 45755,
+    "output_tokens": 5596,
+    "total_tokens": 51351
+  },
+  "unknown_usage_requests": 6,
+  "requests": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236270.4257495,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 259, \"output_tokens\": 80, \"total_tokens\": 339, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1228.7051000002975
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236276.4270945,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 397, \"output_tokens\": 135, \"total_tokens\": 532, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 847.3567000000912
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "started": 1796236277.9126174,
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 749.1424999998344
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236282.428126,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3175, \"output_tokens\": 223, \"total_tokens\": 3398, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1460.3237999999692
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236288.4300027,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 1810, \"output_tokens\": 447, \"total_tokens\": 2257, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2160.627499999464
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236294.433051,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 4891, \"output_tokens\": 317, \"total_tokens\": 5208, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2001.5439999997398
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236300.4410722,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 130, \"output_tokens\": 166, \"total_tokens\": 296, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1029.4599999997445
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236308.6906016,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 872, \"output_tokens\": 68, \"total_tokens\": 940, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 842.0452000000296
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236314.6919615,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 478, \"output_tokens\": 226, \"total_tokens\": 704, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1546.181699999579
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "started": 1796236316.9999135,
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 463.480399999753
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236320.693821,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3335, \"output_tokens\": 239, \"total_tokens\": 3574, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1367.827699999907
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236326.6958253,
+      "outcome": "GoogleAPIError",
+      "usage": null,
+      "duration_ms": 1947.4058999994668
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236414.751318,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 2439, \"output_tokens\": 609, \"total_tokens\": 3048, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2962.601899999754
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236420.75294,
+      "outcome": "GoogleAPIError",
+      "usage": null,
+      "duration_ms": 1232.7279999999519
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236521.4730024,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 5289, \"output_tokens\": 373, \"total_tokens\": 5662, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2292.0398999995086
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236527.4752402,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 7473, \"output_tokens\": 834, \"total_tokens\": 8307, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2725.0370000001567
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236533.4774702,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 7580, \"output_tokens\": 431, \"total_tokens\": 8011, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2264.0142000000196
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236667.7494786,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 140, \"output_tokens\": 259, \"total_tokens\": 399, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1255.7659000003696
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236673.7511284,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 389, \"output_tokens\": 178, \"total_tokens\": 567, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1003.9194999999381
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "started": 1796236675.4832118,
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 774.5985000001383
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236679.752828,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3163, \"output_tokens\": 416, \"total_tokens\": 3579, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1644.888599999831
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236685.755673,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 763, \"output_tokens\": 173, \"total_tokens\": 936, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 970.0114999996003
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "started": 1796236687.3987277,
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 754.6943999996074
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "started": 1796236691.7597327,
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3172, \"output_tokens\": 422, \"total_tokens\": 3594, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1761.083499999586
+    }
+  ],
+  "additional_cost_usd": 0
+}

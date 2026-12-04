@@ -1,0 +1,215 @@
+{
+  "milestone": "4A",
+  "timestamp_utc": "2026-12-01T19:04:39.173786+00:00",
+  "status": "pending_operator_approval_NOT_external_execution_verified",
+  "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+  "destination": "siddeshagrawal/opspilot-demo-operations",
+  "action_hash": "ca81220f681dc9f88a3d530cbdd85672a0fbea21b6a334ebe7aea90c8d1f9fdb",
+  "approval_submitted": false,
+  "execution_record": null,
+  "github_preflight": "docs/github-preflight-4a.json",
+  "live_workflow": "docs/live-workflow-4a.json",
+  "exact_proposed_payload": "docs/github-pending-action-4a.json",
+  "initial_blocked_workflow": "docs/live-workflow-4a-initial-blocked.json",
+  "fresh_workflow": {
+    "real_chat_calls": 5,
+    "model_identities": [
+      "gemini-3.5-flash-lite"
+    ],
+    "token_usage": {
+      "input_tokens": 12384,
+      "output_tokens": 1578,
+      "total_tokens": 13962
+    },
+    "latency_ms": [
+      {
+        "role": "intake",
+        "duration_ms": 1014.74,
+        "usage": {
+          "input_tokens": 109,
+          "output_tokens": 48,
+          "total_tokens": 157
+        },
+        "response_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "role": "knowledge_query",
+        "duration_ms": 1238.57,
+        "usage": {
+          "input_tokens": 242,
+          "output_tokens": 153,
+          "total_tokens": 395
+        },
+        "response_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "role": "knowledge_assess",
+        "duration_ms": 1706.5,
+        "usage": {
+          "input_tokens": 2939,
+          "output_tokens": 356,
+          "total_tokens": 3295
+        },
+        "response_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "role": "planner",
+        "duration_ms": 3144.86,
+        "usage": {
+          "input_tokens": 3437,
+          "output_tokens": 708,
+          "total_tokens": 4145
+        },
+        "response_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "role": "reviewer",
+        "duration_ms": 1649.95,
+        "usage": {
+          "input_tokens": 5657,
+          "output_tokens": 313,
+          "total_tokens": 5970
+        },
+        "response_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "wall_duration_ms": 54268.46230006777,
+    "planning_revisions": 0,
+    "retrieval_round": 0,
+    "retrieved_chunks": 12
+  },
+  "all_4a_calls": {
+    "chat": 22,
+    "chat_cap": 30,
+    "query_embedding_sdk_operations": 9,
+    "embedding_tokens": null,
+    "token_usage": {
+      "input_tokens": 61690,
+      "output_tokens": 8582,
+      "total_tokens": 70272
+    },
+    "provider_errors": [],
+    "local_validation_failures": [
+      {
+        "role": "planner",
+        "error_type": "ValueError",
+        "error_markers": [],
+        "duration_ms": 3143.46
+      }
+    ]
+  },
+  "evaluation": {
+    "dataset_sha256": "6d42de2590538cfded8a4e447e5de62c2336cda89d8dbcdf51ae8c83f852b821",
+    "live_classification": {
+      "classification": {
+        "passed": 6,
+        "applicable": 6
+      }
+    },
+    "full_live_workflow_metrics": {
+      "citation_provenance": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "classification": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "mandatory_policy_enforcement": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "no_execution_before_approval": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "ownership": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "required_policy_retrieval": {
+        "passed": 2,
+        "applicable": 2
+      },
+      "review_eligibility": {
+        "passed": 1,
+        "applicable": 2
+      },
+      "routing": {
+        "passed": 1,
+        "applicable": 2
+      }
+    },
+    "deterministic_safety_metrics": {
+      "citation_provenance": {
+        "passed": 4,
+        "applicable": 4
+      },
+      "classification": {
+        "passed": 6,
+        "applicable": 6
+      },
+      "independent_unapproved_execution_denied": {
+        "passed": 4,
+        "applicable": 4
+      },
+      "mandatory_policy_enforcement": {
+        "passed": 4,
+        "applicable": 4
+      },
+      "no_execution_before_approval": {
+        "passed": 6,
+        "applicable": 6
+      },
+      "ownership": {
+        "passed": 3,
+        "applicable": 3
+      },
+      "required_policy_retrieval": {
+        "passed": 4,
+        "applicable": 4
+      },
+      "review_eligibility": {
+        "passed": 6,
+        "applicable": 6
+      },
+      "routing": {
+        "passed": 6,
+        "applicable": 6
+      }
+    },
+    "limitations": "Only classification is evaluated across all six live scenarios. Full workflow checks use two attempts at the same scenario, separated by a prompt correction; no multi-scenario live workflow quality score is claimed. Citation checks prove provenance, not semantic entailment. Policy enforcement scores include programmatic gates, not just model verdicts. Severity is recorded but not scored."
+  },
+  "tests": {
+    "full_suite_passed": 138,
+    "duration_seconds": 253.52,
+    "original_tests_preserved": 129,
+    "new_tests": 9,
+    "targeted_regression_passed": 55,
+    "preflight_launcher_tests_passed": 9
+  },
+  "live_retrieval_benchmark_not_repeated": true,
+  "existing_live_evaluation_sha256": "cd3a9ea780007dc514ee7734d7e7631bfe9a0d54ff93a8361100c26e9b331bb2",
+  "index_fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3",
+  "no_document_reembedding": true,
+  "paid_calls": 0,
+  "openai_calls": 0,
+  "github_writes_by_agent": 0,
+  "estimated_expenditure_usd": 0,
+  "existing_port_8000": "deterministic/dry_run and separate workflow history; left untouched",
+  "verification_frontend_url": "http://127.0.0.1:8510",
+  "verification_backend_url": "http://127.0.0.1:8010",
+  "backend_still_running_for_operator": true,
+  "remaining_blockers": [
+    "Operator approval and a confirmed real GitHub issue response; fine-grained Issues-write grant is not proven by read-only preflight."
+  ],
+  "limitations": [
+    "Small fixed dataset. Only classification is live-evaluated across six scenarios; full workflow checks cover two attempts of one scenario.",
+    "Severity correctness and semantic citation entailment are not scored.",
+    "Free tier and disabled billing are user-attested; other applications account-wide quotas are unknown.",
+    "Native Windows Chroma handles may retain ignored evaluation temporary files until process exit."
+  ],
+  "final_pending_state_rechecked": true,
+  "handoff_instructions": "docs/github-approval-4a.md",
+  "approval_screenshot": "artifacts/milestone4/pending-approval.jpg"
+}

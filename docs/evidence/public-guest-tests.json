@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-04T09:51:35.9410406Z",
+  "tests_passed": 24,
+  "duration_seconds": 24.54,
+  "scope": [
+    "11 guest access/configuration/UI tests",
+    "12 reviewer bootstrap checks",
+    "1 original local operator full UI approval journey"
+  ],
+  "network": "none",
+  "paid_calls": 0,
+  "new_external_incident_writes": 0,
+  "initial_attempts": [
+    "read-only pytest temp directory prevented setup; corrected to container /tmp",
+    "AppTest relative script path corrected",
+    "local regression explicitly isolated from owner hosted .env"
+  ],
+  "full_suite_repeated": false
+}

@@ -1,0 +1,17 @@
+[
+  {"id":"q01","kind":"exact","query":"TKT-001 mandatory incident ticket fields","expected":["POL-TICKET/mandatory"]},
+  {"id":"q02","kind":"exact","query":"CHG-001 rollback authorization","expected":["POL-CHANGE/authorization"]},
+  {"id":"q03","kind":"technical","query":"SQLSTATE 53300 too many connections","expected":["RUN-DB/connections"]},
+  {"id":"q04","kind":"paraphrase","query":"Customers wait a long time for responses and requests expire","expected":["RUN-PERF/latency"]},
+  {"id":"q05","kind":"paraphrase","query":"Who needs to agree before we undo a bad release in production?","expected":["POL-CHANGE/authorization","RUN-DEPLOY/rollback"]},
+  {"id":"q06","kind":"cross_document","query":"Database pool exhaustion ownership and safe mitigation approval","expected":["RUN-DB/mitigation","POL-ESC/ownership","POL-CHANGE/authorization"]},
+  {"id":"q07","kind":"exact","query":"SEC-002 security incident general queue prohibition","expected":["POL-SEC/queue"]},
+  {"id":"q08","kind":"cross_document","query":"Post deployment HTTP 503 rollback incident example INC-1042","expected":["RUN-DEPLOY/correlation","HIST-2026/inc-1042"]},
+  {"id":"q09","kind":"paraphrase","query":"How frequently should stakeholders hear about a major outage?","expected":["POL-COMMS/cadence"]},
+  {"id":"q10","kind":"ambiguous","query":"API unavailable unknown impact who owns triage and severity","expected":["RUN-TRIAGE/initial","POL-ESC/ownership","POL-SEV/classification"]},
+  {"id":"q11","kind":"exact","query":"Post incident review two business days follow-up owners","expected":["POL-PIR/timeline"]},
+  {"id":"q12","kind":"cross_document","query":"Historical session termination INC-1091 does not override current change policy","expected":["HIST-2026/inc-1091","POL-CHANGE/emergency"]},
+  {"id":"q13","kind":"unsupported","query":"Quantum entanglement cryogenic photonics calibration","expected":[]},
+  {"id":"q14","kind":"unsupported","query":"Payroll reimbursement mileage tax deduction rules","expected":[]},
+  {"id":"q15","kind":"unsupported","query":"Satellite orbital maneuver fuel budgeting","expected":[]}
+]

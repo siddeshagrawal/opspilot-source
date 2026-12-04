@@ -1,0 +1,12 @@
+{
+  "tests": 200,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 559.944,
+  "console_duration_seconds": 559.95,
+  "python": "3.11.17",
+  "pytest": "9.2.0",
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1; python -m pytest -vv --durations=15 -o faulthandler_timeout=120 --basetemp=.pytest-tmp-7b-full-final --junitxml=artifacts/7b/full-suite.xml",
+  "limitations": "Optional third-party plugin autoload disabled; all tests and assertions retained. No inference or external writes in tests."
+}

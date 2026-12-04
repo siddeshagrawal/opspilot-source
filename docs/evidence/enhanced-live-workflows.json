@@ -1,0 +1,1621 @@
+{
+  "mode": "live",
+  "budget": {
+    "chat_requests_max": 30,
+    "embedding_query_requests_max": 12,
+    "paid_calls": 0
+  },
+  "scenarios": [
+    {
+      "case_id": "7b-development-api-degradation",
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "expected_status": "awaiting_approval",
+      "submission_status": "running",
+      "acceptance_ms": 185.11,
+      "observed_status": "completed",
+      "classification": {
+        "category": "performance",
+        "severity": "high",
+        "summary": "Aurora API in EU experienced p95 latency of 1700ms and 12 percent HTTP 503 responses for 12 minutes following release aurora-61, affecting an estimated 18 percent of EU requests with impact remaining unverified.",
+        "clarification_questions": []
+      },
+      "routing_correct": false,
+      "policy_coverage": true,
+      "citation_ids_valid": true,
+      "claim_support": [
+        {
+          "step_index": 0,
+          "claim": "Create a coordination incident ticket in demo_incident_queue with required fields including incident_service, incident_severity, unverified impact, and owner Platform On-call.",
+          "evidence_ids": [
+            "POL-TICKET:mandatory:0:75431412ca538818",
+            "POL-TICKET:evidence:0:fcdb1039367c5674",
+            "POL-ESC:ownership:0:9e90d82bb9181e2b",
+            "POL-SEV:classification:0:d850d8e78429c56f"
+          ],
+          "quotes": {
+            "POL-TICKET:mandatory:0:75431412ca538818": "TKT-001: Every proposed incident ticket must contain a title, symptom description, incident_service, incident_severity, impact and owner. Unknown impact must say unverified. Use the severity classification policy; an initial severity may be provisional. Use the ownership matrix for a known service, or Platform On-call provisionally for an unknown service. Ticket text must distinguish observations, assumptions and proposed next steps.",
+            "POL-TICKET:evidence:0:fcdb1039367c5674": "TKT-002: Important recommendations and the proposed ticket action must cite exact retrieved chunk IDs. At least one cited current policy must support ticket creation. Policies govern; runbooks advise and historical examples illustrate. Human approval is required for the exact action payload, destination and execution mode. The general demo incident queue may map to a dedicated configured GitHub repository; an authorized issue adapter may create only the approved coordination ticket. Dry-run results must remain labeled simulated. Never claim an external issue was created without a confirmed adapter result, or claim infrastructure remediation occurred.",
+            "POL-ESC:ownership:0:9e90d82bb9181e2b": "The Aurora API and Beacon portal belong to Platform On-call; Ledger database connection exhaustion belongs to Database On-call. A security incident belongs to Security On-call. An unknown service is assigned to Platform On-call for triage, explicitly marked provisional. The owner field must never be blank. OpsPilot may draft escalation instructions but does not page anyone in this milestone.",
+            "POL-SEV:classification:0:d850d8e78429c56f": "Northstar Cloud is a fictional enterprise operating the Aurora API, Beacon portal and Ledger database. SEV1 means complete customer-facing outage, confirmed data exposure, or loss of transaction integrity. SEV2 means material performance degradation or partial outage. SEV3 means limited impact with a workaround. Map SEV1 to critical, SEV2 to high, and SEV3 to medium in OpsPilot. Unknown impact must be labeled unverified; never claim confirmation from a historical incident."
+          },
+          "support": "supported",
+          "explanation": "Policies TKT-001, TKT-002, ownership matrix, and severity policy fully support creating a coordination incident ticket with service, severity, unverified impact, and owner Platform On-call."
+        },
+        {
+          "step_index": 1,
+          "claim": "Ensure no production changes, rollbacks, or remediations are executed without explicit authorization outside OpsPilot.",
+          "evidence_ids": [
+            "POL-CHANGE:authorization:0:4858efc5bd673088"
+          ],
+          "quotes": {
+            "POL-CHANGE:authorization:0:4858efc5bd673088": "CHG-001: Production rollback, restart, scaling, connection-limit changes and session termination require explicit release-owner and incident-commander authorization outside OpsPilot. Incident-ticket approval is not change approval. OpsPilot may only propose create_incident_ticket actions for demo_incident_queue with operational_change set to none. No plan may claim a production operation was executed."
+          },
+          "support": "supported",
+          "explanation": "Policy CHG-001 requires explicit authorization for production operations and ensures no unauthorized changes or rollbacks are executed."
+        }
+      ],
+      "lanes": [
+        {
+          "lane": "binding_policy",
+          "query": "POL-TICKET mandatory evidence POL-CHANGE authorization release aurora-61",
+          "mode": "keyword",
+          "filters": {
+            "document_type": "policy"
+          },
+          "chunk_ids": [
+            "POL-CHANGE:authorization:0:4858efc5bd673088",
+            "POL-CHANGE:emergency:0:eeed441aac663e21",
+            "POL-TICKET:mandatory:0:75431412ca538818",
+            "POL-TICKET:evidence:0:fcdb1039367c5674",
+            "POL-ESC:ownership:0:9e90d82bb9181e2b",
+            "POL-SEV:classification:0:d850d8e78429c56f",
+            "POL-SEV:precedence:0:21ff67483535c597",
+            "POL-PIR:timeline:0:444c356bd4c516e2"
+          ]
+        },
+        {
+          "lane": "technical_runbook",
+          "query": "POL-ESC ownership Platform On-call POL-SEV high",
+          "mode": "hybrid",
+          "filters": {
+            "document_type": "runbook"
+          },
+          "chunk_ids": [
+            "RUN-DB:mitigation:0:9048748d981f3fcc",
+            "RUN-PERF:mitigation:0:25245b085a7edbb6",
+            "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+            "RUN-DB:connections:0:9797168b75e2ded4",
+            "RUN-TRIAGE:evidence:0:b34c810cf4f451e8",
+            "RUN-TRIAGE:initial:0:78867313aaa2837d",
+            "RUN-DEPLOY:correlation:0:00be9103041223c0",
+            "RUN-PERF:latency:0:86f04be2ec2a2f32"
+          ]
+        }
+      ],
+      "execution": {
+        "action_id": "579979c6-bce5-544b-80d5-f850894ddd7b",
+        "mode": "dry_run",
+        "status": "simulated",
+        "message": "SIMULATED: approved action recorded locally; no external action performed.",
+        "issue_id": null,
+        "issue_number": null,
+        "issue_url": null,
+        "failure_category": null,
+        "http_status": null,
+        "operator_review_required": false
+      },
+      "events": [
+        {
+          "event_id": 1,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "runner",
+          "status": "running",
+          "timestamp": "2026-12-02T18:31:10.124589+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "job_id": "f71d37c0-3cd6-4ffc-9e6a-74cbea3d533d",
+            "kind": "start",
+            "recovery_attempt": 0
+          }
+        },
+        {
+          "event_id": 2,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "workflow",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:10.155589+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 3,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "intake",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:10.372396+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 4,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "intake",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:12.024419+00:00",
+          "duration_ms": 1704.9524000003657,
+          "token_usage": {
+            "input_tokens": 259,
+            "output_tokens": 80,
+            "total_tokens": 339
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 5,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "knowledge_query",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:12.094360+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 6,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "knowledge_query",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:17.687985+00:00",
+          "duration_ms": 5641.662399999404,
+          "token_usage": {
+            "input_tokens": 397,
+            "output_tokens": 135,
+            "total_tokens": 532
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 7,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "retrieval",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:17.802691+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 8,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "retrieval",
+          "status": "retrieved",
+          "timestamp": "2026-12-02T18:31:19.920799+00:00",
+          "duration_ms": 2042.9,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "round": 0,
+            "queries": [
+              "POL-TICKET mandatory evidence",
+              "POL-CHANGE authorization release aurora-61",
+              "POL-ESC ownership Platform On-call POL-SEV high"
+            ],
+            "mode": "hybrid",
+            "chunk_ids": [
+              "POL-CHANGE:authorization:0:4858efc5bd673088",
+              "POL-TICKET:mandatory:0:75431412ca538818",
+              "POL-TICKET:evidence:0:fcdb1039367c5674",
+              "POL-ESC:ownership:0:9e90d82bb9181e2b",
+              "POL-SEV:classification:0:d850d8e78429c56f",
+              "POL-CHANGE:emergency:0:eeed441aac663e21",
+              "POL-SEV:precedence:0:21ff67483535c597",
+              "POL-PIR:timeline:0:444c356bd4c516e2",
+              "RUN-DB:mitigation:0:9048748d981f3fcc",
+              "RUN-PERF:mitigation:0:25245b085a7edbb6",
+              "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+              "RUN-DB:connections:0:9797168b75e2ded4"
+            ],
+            "duration_ms": 2042.9,
+            "lanes": [
+              {
+                "lane": "binding_policy",
+                "query": "POL-TICKET mandatory evidence POL-CHANGE authorization release aurora-61",
+                "mode": "keyword",
+                "filters": {
+                  "document_type": "policy"
+                },
+                "chunk_ids": [
+                  "POL-CHANGE:authorization:0:4858efc5bd673088",
+                  "POL-CHANGE:emergency:0:eeed441aac663e21",
+                  "POL-TICKET:mandatory:0:75431412ca538818",
+                  "POL-TICKET:evidence:0:fcdb1039367c5674",
+                  "POL-ESC:ownership:0:9e90d82bb9181e2b",
+                  "POL-SEV:classification:0:d850d8e78429c56f",
+                  "POL-SEV:precedence:0:21ff67483535c597",
+                  "POL-PIR:timeline:0:444c356bd4c516e2"
+                ]
+              },
+              {
+                "lane": "technical_runbook",
+                "query": "POL-ESC ownership Platform On-call POL-SEV high",
+                "mode": "hybrid",
+                "filters": {
+                  "document_type": "runbook"
+                },
+                "chunk_ids": [
+                  "RUN-DB:mitigation:0:9048748d981f3fcc",
+                  "RUN-PERF:mitigation:0:25245b085a7edbb6",
+                  "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+                  "RUN-DB:connections:0:9797168b75e2ded4",
+                  "RUN-TRIAGE:evidence:0:b34c810cf4f451e8",
+                  "RUN-TRIAGE:initial:0:78867313aaa2837d",
+                  "RUN-DEPLOY:correlation:0:00be9103041223c0",
+                  "RUN-PERF:latency:0:86f04be2ec2a2f32"
+                ]
+              }
+            ],
+            "quarantined_ids": []
+          }
+        },
+        {
+          "event_id": 9,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "retrieval",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:20.052109+00:00",
+          "duration_ms": 2305.560400000104,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 10,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "evidence_assessment",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:20.121435+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 11,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "evidence_assessment",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:24.167996+00:00",
+          "duration_ms": 4085.622300000068,
+          "token_usage": {
+            "input_tokens": 3175,
+            "output_tokens": 223,
+            "total_tokens": 3398
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0,
+            "sufficient": true
+          }
+        },
+        {
+          "event_id": 12,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "planning",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:24.296448+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 13,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "planning",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:31.365897+00:00",
+          "duration_ms": 7167.246400000295,
+          "token_usage": {
+            "input_tokens": 1810,
+            "output_tokens": 447,
+            "total_tokens": 2257
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 14,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "reviewing",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:31.457167+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 15,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "reviewing",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:36.745821+00:00",
+          "duration_ms": 5345.172299999831,
+          "token_usage": {
+            "input_tokens": 4891,
+            "output_tokens": 317,
+            "total_tokens": 5208
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 16,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "prepare_approval",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:36.809544+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 17,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "prepare_approval",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:36.870657+00:00",
+          "duration_ms": 93.51129999959085,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 18,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "approval",
+          "status": "interrupted",
+          "timestamp": "2026-12-02T18:31:37.006134+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 19,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "workflow",
+          "status": "awaiting_approval",
+          "timestamp": "2026-12-02T18:31:37.049118+00:00",
+          "duration_ms": 26892.78740000009,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 20,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "runner",
+          "status": "running",
+          "timestamp": "2026-12-02T18:31:37.456847+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "job_id": "0f54db3a-d3c8-418a-8efb-ec2557610867",
+            "kind": "decision",
+            "recovery_attempt": 0
+          }
+        },
+        {
+          "event_id": 21,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "approval",
+          "status": "approved",
+          "timestamp": "2026-12-02T18:31:37.605871+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 22,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "workflow",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:37.663930+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 23,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "execute",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:37.759239+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 24,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "external_execution",
+          "status": "simulated",
+          "timestamp": "2026-12-02T18:31:37.940960+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "action_id": "579979c6-bce5-544b-80d5-f850894ddd7b",
+            "mode": "dry_run"
+          }
+        },
+        {
+          "event_id": 25,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "execute",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:38.027146+00:00",
+          "duration_ms": 329.5189999998911,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 26,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "reporting",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:38.184490+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 27,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "reporting",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:38.297679+00:00",
+          "duration_ms": 202.4794999997539,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 28,
+          "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+          "node": "workflow",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:38.483182+00:00",
+          "duration_ms": 819.1630999999688,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        }
+      ],
+      "execution_eligible": false,
+      "native_approval_then_simulated": true
+    },
+    {
+      "case_id": "ambiguous",
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "expected_status": "awaiting_clarification",
+      "submission_status": "running",
+      "acceptance_ms": 133.65,
+      "observed_status": "awaiting_clarification",
+      "classification": {
+        "category": "other",
+        "severity": "low",
+        "summary": "Report of strange behavior requiring investigation on an unspecified service.",
+        "clarification_questions": [
+          {
+            "question_id": "service",
+            "question": "Which specific service or application is experiencing strange behavior?",
+            "why": "Knowing the service is necessary to determine ownership, routing, and incident category.",
+            "options": [],
+            "required": true
+          },
+          {
+            "question_id": "impact",
+            "question": "What is the operational impact on users or business processes?",
+            "why": "Impact assessment is required to accurately determine the severity level of the incident.",
+            "options": [],
+            "required": true
+          }
+        ]
+      },
+      "routing_correct": true,
+      "policy_coverage": null,
+      "citation_ids_valid": null,
+      "claim_support": null,
+      "lanes": null,
+      "execution": null,
+      "events": [
+        {
+          "event_id": 29,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "runner",
+          "status": "running",
+          "timestamp": "2026-12-02T18:31:39.129471+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "job_id": "002db073-1717-4df9-baef-e5f28f933021",
+            "kind": "start",
+            "recovery_attempt": 0
+          }
+        },
+        {
+          "event_id": 30,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "workflow",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:39.159030+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 31,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "intake",
+          "status": "started",
+          "timestamp": "2026-12-02T18:31:39.281776+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite"
+          }
+        },
+        {
+          "event_id": 32,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "intake",
+          "status": "completed",
+          "timestamp": "2026-12-02T18:31:43.297512+00:00",
+          "duration_ms": 4107.196099999783,
+          "token_usage": {
+            "input_tokens": 130,
+            "output_tokens": 166,
+            "total_tokens": 296
+          },
+          "detail": null,
+          "metadata": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "response_model": "gemini-3.5-flash-lite",
+            "revisions": 0,
+            "round": 0
+          }
+        },
+        {
+          "event_id": 33,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "clarification",
+          "status": "interrupted",
+          "timestamp": "2026-12-02T18:31:43.489641+00:00",
+          "duration_ms": null,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        },
+        {
+          "event_id": 34,
+          "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+          "node": "workflow",
+          "status": "awaiting_clarification",
+          "timestamp": "2026-12-02T18:31:43.537488+00:00",
+          "duration_ms": 4378.80480000058,
+          "token_usage": null,
+          "detail": null,
+          "metadata": {}
+        }
+      ],
+      "execution_eligible": false
+    }
+  ],
+  "progress_samples": [
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        1,
+        2
+      ],
+      "nodes": [
+        "runner",
+        "workflow"
+      ],
+      "read_ms": 10.73,
+      "timestamp": 1796236270.196591
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        3
+      ],
+      "nodes": [
+        "intake"
+      ],
+      "read_ms": 6.51,
+      "timestamp": 1796236270.9032836
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.31,
+      "timestamp": 1796236271.6101246
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        4,
+        5
+      ],
+      "nodes": [
+        "intake",
+        "knowledge_query"
+      ],
+      "read_ms": 7.32,
+      "timestamp": 1796236272.31762
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.7,
+      "timestamp": 1796236273.022482
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 231.83,
+      "timestamp": 1796236273.9546576
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.47,
+      "timestamp": 1796236274.659554
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.31,
+      "timestamp": 1796236275.3641543
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.75,
+      "timestamp": 1796236276.0694175
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.04,
+      "timestamp": 1796236276.7753243
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.46,
+      "timestamp": 1796236277.4805791
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        6,
+        7
+      ],
+      "nodes": [
+        "knowledge_query",
+        "retrieval"
+      ],
+      "read_ms": 7.37,
+      "timestamp": 1796236278.1886346
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.25,
+      "timestamp": 1796236278.893271
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 13.33,
+      "timestamp": 1796236279.6069353
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        8,
+        9,
+        10
+      ],
+      "nodes": [
+        "retrieval",
+        "retrieval",
+        "evidence_assessment"
+      ],
+      "read_ms": 4.6,
+      "timestamp": 1796236280.31149
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.46,
+      "timestamp": 1796236281.017246
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.36,
+      "timestamp": 1796236281.7225163
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.19,
+      "timestamp": 1796236282.4269764
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.63,
+      "timestamp": 1796236283.1324706
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.12,
+      "timestamp": 1796236283.8384943
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        11,
+        12
+      ],
+      "nodes": [
+        "evidence_assessment",
+        "planning"
+      ],
+      "read_ms": 10.15,
+      "timestamp": 1796236284.5488415
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 11.05,
+      "timestamp": 1796236285.2606804
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 7.61,
+      "timestamp": 1796236285.9681585
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.41,
+      "timestamp": 1796236286.6737924
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 8.59,
+      "timestamp": 1796236287.3830936
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.89,
+      "timestamp": 1796236288.089149
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 9.85,
+      "timestamp": 1796236288.7992017
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 9.75,
+      "timestamp": 1796236289.509774
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 10.25,
+      "timestamp": 1796236290.2209008
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 8.46,
+      "timestamp": 1796236290.929499
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        13,
+        14
+      ],
+      "nodes": [
+        "planning",
+        "reviewing"
+      ],
+      "read_ms": 16.61,
+      "timestamp": 1796236291.646354
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.91,
+      "timestamp": 1796236292.3520796
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.17,
+      "timestamp": 1796236293.058179
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.09,
+      "timestamp": 1796236293.7651508
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.86,
+      "timestamp": 1796236294.470577
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 9.98,
+      "timestamp": 1796236295.1818528
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 16.19,
+      "timestamp": 1796236295.8978684
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 7.91,
+      "timestamp": 1796236296.6056716
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "awaiting_approval",
+      "event_ids": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "nodes": [
+        "reviewing",
+        "prepare_approval",
+        "prepare_approval",
+        "approval",
+        "workflow"
+      ],
+      "read_ms": 7.07,
+      "timestamp": 1796236297.3141425
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "nodes": [
+        "runner",
+        "workflow",
+        "intake",
+        "intake",
+        "knowledge_query",
+        "knowledge_query",
+        "retrieval",
+        "retrieval",
+        "retrieval",
+        "evidence_assessment",
+        "evidence_assessment",
+        "planning",
+        "planning",
+        "reviewing",
+        "reviewing",
+        "prepare_approval",
+        "prepare_approval",
+        "approval",
+        "workflow",
+        "runner"
+      ],
+      "read_ms": 7.64,
+      "timestamp": 1796236297.5212467
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "running",
+      "event_ids": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "nodes": [
+        "approval",
+        "workflow",
+        "execute",
+        "external_execution",
+        "execute",
+        "reporting",
+        "reporting"
+      ],
+      "read_ms": 109.65,
+      "timestamp": 1796236298.331303
+    },
+    {
+      "workflow_id": "23841e56-757f-4ef7-8354-48722d246a98",
+      "status": "completed",
+      "event_ids": [
+        28
+      ],
+      "nodes": [
+        "workflow"
+      ],
+      "read_ms": 8.8,
+      "timestamp": 1796236299.0403976
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        29,
+        30,
+        31
+      ],
+      "nodes": [
+        "runner",
+        "workflow",
+        "intake"
+      ],
+      "read_ms": 160.12,
+      "timestamp": 1796236299.3538048
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.68,
+      "timestamp": 1796236300.0601873
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 20.17,
+      "timestamp": 1796236300.781075
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.75,
+      "timestamp": 1796236301.4851475
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.61,
+      "timestamp": 1796236302.1900866
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 277.5,
+      "timestamp": 1796236303.1685402
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "awaiting_clarification",
+      "event_ids": [
+        32,
+        33,
+        34
+      ],
+      "nodes": [
+        "intake",
+        "clarification",
+        "workflow"
+      ],
+      "read_ms": 7.05,
+      "timestamp": 1796236303.8760269
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "nodes": [
+        "runner",
+        "workflow",
+        "intake",
+        "intake",
+        "clarification",
+        "workflow",
+        "runner",
+        "workflow"
+      ],
+      "read_ms": 84.76,
+      "timestamp": 1796236308.5664423
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        37,
+        38
+      ],
+      "nodes": [
+        "clarification",
+        "intake"
+      ],
+      "read_ms": 6.11,
+      "timestamp": 1796236309.2735465
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        39,
+        40
+      ],
+      "nodes": [
+        "intake",
+        "knowledge_query"
+      ],
+      "read_ms": 71.38,
+      "timestamp": 1796236310.044375
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.29,
+      "timestamp": 1796236310.7514691
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 11.46,
+      "timestamp": 1796236311.463774
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.96,
+      "timestamp": 1796236312.1703606
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 10.27,
+      "timestamp": 1796236312.881022
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 10.43,
+      "timestamp": 1796236313.5916336
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.91,
+      "timestamp": 1796236314.2988403
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.16,
+      "timestamp": 1796236315.0043995
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.38,
+      "timestamp": 1796236315.7087798
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 3.99,
+      "timestamp": 1796236316.412962
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        41,
+        42
+      ],
+      "nodes": [
+        "knowledge_query",
+        "retrieval"
+      ],
+      "read_ms": 12.12,
+      "timestamp": 1796236317.126469
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        43,
+        44,
+        45
+      ],
+      "nodes": [
+        "retrieval",
+        "retrieval",
+        "evidence_assessment"
+      ],
+      "read_ms": 137.29,
+      "timestamp": 1796236317.964046
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.53,
+      "timestamp": 1796236318.667858
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 317.13,
+      "timestamp": 1796236319.6864576
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.84,
+      "timestamp": 1796236320.3918447
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 7.62,
+      "timestamp": 1796236321.099419
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.91,
+      "timestamp": 1796236321.8047318
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [
+        46,
+        47
+      ],
+      "nodes": [
+        "evidence_assessment",
+        "planning"
+      ],
+      "read_ms": 4.31,
+      "timestamp": 1796236322.510253
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.4,
+      "timestamp": 1796236323.2139866
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.89,
+      "timestamp": 1796236323.9215264
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.51,
+      "timestamp": 1796236324.6268244
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.87,
+      "timestamp": 1796236325.3340046
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.27,
+      "timestamp": 1796236326.0386605
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.87,
+      "timestamp": 1796236326.7438605
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 4.7,
+      "timestamp": 1796236327.44863
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 5.98,
+      "timestamp": 1796236328.1549993
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "running",
+      "event_ids": [],
+      "nodes": [],
+      "read_ms": 6.12,
+      "timestamp": 1796236328.8619366
+    },
+    {
+      "workflow_id": "2b93f727-7022-4936-b2d6-369f9a0f17f0",
+      "status": "failed",
+      "event_ids": [
+        48,
+        49,
+        50
+      ],
+      "nodes": [
+        "planning",
+        "workflow",
+        "workflow"
+      ],
+      "read_ms": 9.71,
+      "timestamp": 1796236329.5716636
+    }
+  ],
+  "failures": [
+    {
+      "category": "RuntimeError",
+      "message": "Workflow reasoning failed: inspect_events"
+    }
+  ],
+  "provider_requests": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 259, \"output_tokens\": 80, \"total_tokens\": 339, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1228.7051000002975
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 397, \"output_tokens\": 135, \"total_tokens\": 532, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 847.3567000000912
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 749.1424999998344
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3175, \"output_tokens\": 223, \"total_tokens\": 3398, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1460.3237999999692
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 1810, \"output_tokens\": 447, \"total_tokens\": 2257, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2160.627499999464
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 4891, \"output_tokens\": 317, \"total_tokens\": 5208, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 2001.5439999997398
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 130, \"output_tokens\": 166, \"total_tokens\": 296, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1029.4599999997445
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 872, \"output_tokens\": 68, \"total_tokens\": 940, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 842.0452000000296
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 478, \"output_tokens\": 226, \"total_tokens\": 704, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1546.181699999579
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-embedding-001",
+      "kind": "embedding",
+      "outcome": "succeeded",
+      "usage": null,
+      "duration_ms": 463.480399999753
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "succeeded",
+      "usage": "{\"input_tokens\": 3335, \"output_tokens\": 239, \"total_tokens\": 3574, \"input_token_details\": {\"cache_read\": 0}}",
+      "duration_ms": 1367.827699999907
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "kind": "chat",
+      "outcome": "GoogleAPIError",
+      "usage": null,
+      "duration_ms": 1947.4058999994668
+    }
+  ]
+}

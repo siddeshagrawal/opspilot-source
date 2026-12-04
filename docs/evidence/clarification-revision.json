@@ -1,0 +1,32 @@
+{
+  "mode": "actual_HTTP_with_delayed_deterministic_agents",
+  "workflow_id": "0a9ee549-e572-4585-834c-6b7b4351e6b3",
+  "submission_http": 202,
+  "clarification_id": "aeb0d571-61c9-5922-ab66-9a2f6751101b",
+  "clarification_restart_preserved": true,
+  "answer_http": 202,
+  "revision_http": 202,
+  "generation_before": 0,
+  "generation_after": 1,
+  "old_approval_http": 409,
+  "revised_restart_preserved": true,
+  "fresh_approval_http": 202,
+  "terminal_status": "completed",
+  "execution": {
+    "action_id": "2796dcdf-7ca3-57f6-9cb5-5075561b6e51",
+    "mode": "dry_run",
+    "status": "simulated",
+    "message": "SIMULATED: approved action recorded locally; no external action performed.",
+    "issue_id": null,
+    "issue_number": null,
+    "issue_url": null,
+    "failure_category": null,
+    "http_status": null,
+    "operator_review_required": false
+  },
+  "original_request_preserved": true,
+  "human_revisions": 1,
+  "review_passes": 2,
+  "live_model_calls": 0,
+  "real_external_writes": 0
+}

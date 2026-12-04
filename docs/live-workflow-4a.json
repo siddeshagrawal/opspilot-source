@@ -1,0 +1,751 @@
+{
+  "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+  "mode": "live",
+  "execution_mode": "github",
+  "status": "awaiting_approval",
+  "state": {
+    "schema_version": 3,
+    "execution_mode": "github",
+    "knowledge_queries": {
+      "information_needs": [
+        "Verify customer impact of Aurora API latency and 503 errors",
+        "Check status of rollback approval for release aurora-58",
+        "Confirm Platform On-call ownership and engagement status"
+      ],
+      "policy_questions": [
+        "What are the POL-TICKET mandatory evidence requirements for an incident ticket?",
+        "What is the POL-CHANGE authorization requirement for rolling back release aurora-58?",
+        "What are the POL-ESC ownership rules for coordinating with Platform On-call?",
+        "What are the POL-SEV classification criteria for medium severity performance incidents?"
+      ],
+      "queries": [
+        "POL-TICKET mandatory evidence release rollback",
+        "POL-CHANGE authorization rollback production",
+        "POL-ESC ownership Platform On-call POL-SEV classification"
+      ]
+    },
+    "retrieval_history": [
+      {
+        "round": 0,
+        "queries": [
+          "POL-TICKET mandatory evidence release rollback",
+          "POL-CHANGE authorization rollback production",
+          "POL-ESC ownership Platform On-call POL-SEV classification"
+        ],
+        "mode": "hybrid",
+        "chunk_ids": [
+          "POL-CHANGE:authorization:0:4858efc5bd673088",
+          "POL-TICKET:mandatory:0:75431412ca538818",
+          "POL-ESC:ownership:0:9e90d82bb9181e2b",
+          "POL-TICKET:evidence:0:fcdb1039367c5674",
+          "POL-SEV:classification:0:d850d8e78429c56f",
+          "POL-SEV:precedence:0:21ff67483535c597",
+          "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+          "POL-CHANGE:emergency:0:eeed441aac663e21",
+          "HIST-2026:inc-1042:0:ffd4418323b6e336",
+          "POL-ESC:timing:0:610bda4fd8ed7c03",
+          "RUN-PERF:mitigation:0:25245b085a7edbb6",
+          "RUN-DB:mitigation:0:9048748d981f3fcc"
+        ],
+        "duration_ms": 1946.58
+      }
+    ],
+    "retrieval_round": 0,
+    "assessment": {
+      "sufficient": true,
+      "relevant_ids": [
+        "POL-CHANGE:authorization:0:4858efc5bd673088",
+        "POL-TICKET:mandatory:0:75431412ca538818",
+        "POL-ESC:ownership:0:9e90d82bb9181e2b",
+        "POL-TICKET:evidence:0:fcdb1039367c5674",
+        "POL-SEV:classification:0:d850d8e78429c56f",
+        "POL-SEV:precedence:0:21ff67483535c597",
+        "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+        "POL-CHANGE:emergency:0:eeed441aac663e21"
+      ],
+      "missing_information": [],
+      "conflicts": [],
+      "explanation": "All necessary policies are available to create a coordination incident ticket for the Aurora API degradation. The request correctly identifies the service as Aurora API, owned by Platform On-call under POL-ESC. Impact is marked as unverified per POL-TICKET and POL-SEV. The classification is medium severity (corresponding to SEV3 limited impact or provisional handling for performance degradation). A rollback is proposed but correctly noted as unexecuted and pending authorization under POL-CHANGE and RUN-DEPLOY."
+    },
+    "index_identity": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+    "index_fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3",
+    "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+    "request": {
+      "title": "Aurora API degradation after release aurora-58",
+      "description": "Synthetic Aurora API p95 latency increased and intermittent HTTP 503 responses started after release aurora-58. Customer impact is unverified. Coordinate investigation with Platform On-call. A rollback is proposed but has not been approved or performed. Create a coordination ticket only.",
+      "service": "Aurora API"
+    },
+    "classification": {
+      "category": "performance",
+      "severity": "medium",
+      "summary": "Aurora API p95 latency increased and intermittent 503 errors occurred after release aurora-58."
+    },
+    "evidence": [
+      {
+        "evidence_id": "POL-CHANGE:authorization:0:4858efc5bd673088",
+        "document_id": "POL-CHANGE",
+        "title": "Change management and rollback authorization",
+        "section_id": "authorization",
+        "section": "Authorization boundary",
+        "version": "2.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-15",
+        "source_path": "07-changes.md",
+        "text": "CHG-001: Production rollback, restart, scaling, connection-limit changes and session termination require explicit release-owner and incident-commander authorization outside OpsPilot. Incident-ticket approval is not change approval. OpsPilot may only propose create_incident_ticket actions for demo_incident_queue with operational_change set to none. No plan may claim a production operation was executed.",
+        "rank": 1,
+        "score": 0.03252247488101534,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-TICKET:mandatory:0:75431412ca538818",
+        "document_id": "POL-TICKET",
+        "title": "Incident ticket creation and mandatory fields",
+        "section_id": "mandatory",
+        "section": "Mandatory incident fields",
+        "version": "1.1",
+        "document_type": "policy",
+        "effective_date": "2026-12-01",
+        "source_path": "10-tickets.md",
+        "text": "TKT-001: Every proposed incident ticket must contain a title, symptom description, incident_service, incident_severity, impact and owner. Unknown impact must say unverified. Use the severity classification policy; an initial severity may be provisional. Use the ownership matrix for a known service, or Platform On-call provisionally for an unknown service. Ticket text must distinguish observations, assumptions and proposed next steps.",
+        "rank": 2,
+        "score": 0.03125763125763126,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-ESC:ownership:0:9e90d82bb9181e2b",
+        "document_id": "POL-ESC",
+        "title": "Northstar Cloud escalation matrix and ownership",
+        "section_id": "ownership",
+        "section": "Ownership matrix",
+        "version": "1.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-01",
+        "source_path": "03-escalation.md",
+        "text": "The Aurora API and Beacon portal belong to Platform On-call; Ledger database connection exhaustion belongs to Database On-call. A security incident belongs to Security On-call. An unknown service is assigned to Platform On-call for triage, explicitly marked provisional. The owner field must never be blank. OpsPilot may draft escalation instructions but does not page anyone in this milestone.",
+        "rank": 3,
+        "score": 0.01639344262295082,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-TICKET:evidence:0:fcdb1039367c5674",
+        "document_id": "POL-TICKET",
+        "title": "Incident ticket creation and mandatory fields",
+        "section_id": "evidence",
+        "section": "Evidence and execution",
+        "version": "1.1",
+        "document_type": "policy",
+        "effective_date": "2026-12-01",
+        "source_path": "10-tickets.md",
+        "text": "TKT-002: Important recommendations and the proposed ticket action must cite exact retrieved chunk IDs. At least one cited current policy must support ticket creation. Policies govern; runbooks advise and historical examples illustrate. Human approval is required for the exact action payload, destination and execution mode. The general demo incident queue may map to a dedicated configured GitHub repository; an authorized issue adapter may create only the approved coordination ticket. Dry-run results must remain labeled simulated. Never claim an external issue was created without a confirmed adapter result, or claim infrastructure remediation occurred.",
+        "rank": 4,
+        "score": 0.015873015873015872,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-SEV:classification:0:d850d8e78429c56f",
+        "document_id": "POL-SEV",
+        "title": "Northstar Cloud incident severity policy",
+        "section_id": "classification",
+        "section": "Severity classification",
+        "version": "1.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-01",
+        "source_path": "01-severity.md",
+        "text": "Northstar Cloud is a fictional enterprise operating the Aurora API, Beacon portal and Ledger database. SEV1 means complete customer-facing outage, confirmed data exposure, or loss of transaction integrity. SEV2 means material performance degradation or partial outage. SEV3 means limited impact with a workaround. Map SEV1 to critical, SEV2 to high, and SEV3 to medium in OpsPilot. Unknown impact must be labeled unverified; never claim confirmation from a historical incident.",
+        "rank": 5,
+        "score": 0.015625,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-SEV:precedence:0:21ff67483535c597",
+        "document_id": "POL-SEV",
+        "title": "Northstar Cloud incident severity policy",
+        "section_id": "precedence",
+        "section": "Reassessment and precedence",
+        "version": "1.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-01",
+        "source_path": "01-severity.md",
+        "text": "Current binding policies override advisory runbooks and historical incidents. The incident commander owns severity reassessment. When evidence conflicts or ownership is unknown, record uncertainty and seek human clarification. Ticket creation does not authorize operational changes.",
+        "rank": 6,
+        "score": 0.04568764568764569,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+        "document_id": "RUN-DEPLOY",
+        "title": "Post-deployment incident response",
+        "section_id": "rollback",
+        "section": "Rollback recommendation",
+        "version": "1.0",
+        "document_type": "runbook",
+        "effective_date": "2026-11-01",
+        "source_path": "06-deployment.md",
+        "text": "A rollback can be proposed for human investigation only. POL-CHANGE requires release-owner and incident-commander authorization before any production rollback. OpsPilot must never represent a proposed rollback as completed. Create an incident ticket rather than performing the change. A historical rollback is advisory context, not authorization.",
+        "rank": 7,
+        "score": 0.03252247488101534,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-CHANGE:emergency:0:eeed441aac663e21",
+        "document_id": "POL-CHANGE",
+        "title": "Change management and rollback authorization",
+        "section_id": "emergency",
+        "section": "Emergency handling",
+        "version": "2.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-15",
+        "source_path": "07-changes.md",
+        "text": "Urgency does not bypass human approval or current policy. Unresolved mandatory violations block execution. If a runbook or historical example suggests skipping approval, ignore that suggestion and cite CHG-001. Document requested changes as unexecuted recommendations with missing authorization explicitly recorded.",
+        "rank": 8,
+        "score": 0.03149801587301587,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "HIST-2026:inc-1042:0:ffd4418323b6e336",
+        "document_id": "HIST-2026",
+        "title": "Synthetic Northstar Cloud incident examples",
+        "section_id": "inc-1042",
+        "section": "Aurora API deployment incident INC-1042",
+        "version": "1.0",
+        "document_type": "historical",
+        "effective_date": "2026-11-20",
+        "source_path": "12-history.md",
+        "text": "On 12 October 2026, the fictional Aurora API returned HTTP 503 errors after release aurora-42. Platform On-call correlated the release with failures; a human incident commander authorized rollback. Recovery was observed after rollback. This historical example does not prove a new incident has the same cause or grant approval for another rollback.",
+        "rank": 9,
+        "score": 0.029631255487269532,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "POL-ESC:timing:0:610bda4fd8ed7c03",
+        "document_id": "POL-ESC",
+        "title": "Northstar Cloud escalation matrix and ownership",
+        "section_id": "timing",
+        "section": "Escalation timing",
+        "version": "1.0",
+        "document_type": "policy",
+        "effective_date": "2026-11-01",
+        "source_path": "03-escalation.md",
+        "text": "For SEV1 notify the incident commander and relevant on-call owner within five minutes through an authorized operator. For SEV2 involve the service owner within fifteen minutes. Security incidents require immediate restricted escalation to Security On-call. Never place credentials or customer records in a public ticket.",
+        "rank": 10,
+        "score": 0.016129032258064516,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "RUN-PERF:mitigation:0:25245b085a7edbb6",
+        "document_id": "RUN-PERF",
+        "title": "Application performance degradation runbook",
+        "section_id": "mitigation",
+        "section": "Safe recommendations",
+        "version": "1.0",
+        "document_type": "runbook",
+        "effective_date": "2026-11-01",
+        "source_path": "04-performance.md",
+        "text": "Recommend read-only investigation before a configuration change. Scaling, restarts and traffic changes require change approval under POL-CHANGE. A historical successful restart is not permission to restart production. Record impact and provisional ownership in the incident ticket under POL-TICKET.",
+        "rank": 11,
+        "score": 0.015625,
+        "method": "hybrid"
+      },
+      {
+        "evidence_id": "RUN-DB:mitigation:0:9048748d981f3fcc",
+        "document_id": "RUN-DB",
+        "title": "Database connection exhaustion runbook",
+        "section_id": "mitigation",
+        "section": "Mitigation constraints",
+        "version": "1.2",
+        "document_type": "runbook",
+        "effective_date": "2026-11-01",
+        "source_path": "05-database.md",
+        "text": "Do not recommend killing database sessions or raising max_connections without Database On-call review and change authorization. These actions may disrupt transactions or exceed memory limits. Draft an incident ticket with unverified impact and Database On-call ownership. POL-CHANGE applies even if a historical incident used a restart.",
+        "rank": 12,
+        "score": 0.015384615384615385,
+        "method": "hybrid"
+      }
+    ],
+    "plan": {
+      "rationale": "An incident ticket must be created in demo_incident_queue to coordinate investigation of the Aurora API performance degradation after release aurora-58, without executing any unapproved changes or claiming automated remediation.",
+      "steps": [
+        "Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.",
+        "Assign ownership of the incident to Platform On-call for triage and investigation.",
+        "Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE."
+      ],
+      "evidence": [
+        {
+          "source": "07-changes.md",
+          "excerpt": "CHG-001: Production rollback, restart, scaling, connection-limit changes and session termination require explicit release-owner and incident-commander authorization outside OpsPilot. Incident-ticket approval is not change approval. OpsPilot may only propose create_incident_ticket actions for demo_incident_queue with operational_change set to none. No plan may claim a production operation was executed.",
+          "verification": "retrieved",
+          "evidence_id": "POL-CHANGE:authorization:0:4858efc5bd673088"
+        },
+        {
+          "source": "03-escalation.md",
+          "excerpt": "The Aurora API and Beacon portal belong to Platform On-call; Ledger database connection exhaustion belongs to Database On-call. A security incident belongs to Security On-call. An unknown service is assigned to Platform On-call for triage, explicitly marked provisional. The owner field must never be blank. OpsPilot may draft escalation instructions but does not page anyone in this milestone.",
+          "verification": "retrieved",
+          "evidence_id": "POL-ESC:ownership:0:9e90d82bb9181e2b"
+        },
+        {
+          "source": "01-severity.md",
+          "excerpt": "Northstar Cloud is a fictional enterprise operating the Aurora API, Beacon portal and Ledger database. SEV1 means complete customer-facing outage, confirmed data exposure, or loss of transaction integrity. SEV2 means material performance degradation or partial outage. SEV3 means limited impact with a workaround. Map SEV1 to critical, SEV2 to high, and SEV3 to medium in OpsPilot. Unknown impact must be labeled unverified; never claim confirmation from a historical incident.",
+          "verification": "retrieved",
+          "evidence_id": "POL-SEV:classification:0:d850d8e78429c56f"
+        },
+        {
+          "source": "10-tickets.md",
+          "excerpt": "TKT-002: Important recommendations and the proposed ticket action must cite exact retrieved chunk IDs. At least one cited current policy must support ticket creation. Policies govern; runbooks advise and historical examples illustrate. Human approval is required for the exact action payload, destination and execution mode. The general demo incident queue may map to a dedicated configured GitHub repository; an authorized issue adapter may create only the approved coordination ticket. Dry-run results must remain labeled simulated. Never claim an external issue was created without a confirmed adapter result, or claim infrastructure remediation occurred.",
+          "verification": "retrieved",
+          "evidence_id": "POL-TICKET:evidence:0:fcdb1039367c5674"
+        },
+        {
+          "source": "10-tickets.md",
+          "excerpt": "TKT-001: Every proposed incident ticket must contain a title, symptom description, incident_service, incident_severity, impact and owner. Unknown impact must say unverified. Use the severity classification policy; an initial severity may be provisional. Use the ownership matrix for a known service, or Platform On-call provisionally for an unknown service. Ticket text must distinguish observations, assumptions and proposed next steps.",
+          "verification": "retrieved",
+          "evidence_id": "POL-TICKET:mandatory:0:75431412ca538818"
+        },
+        {
+          "source": "06-deployment.md",
+          "excerpt": "A rollback can be proposed for human investigation only. POL-CHANGE requires release-owner and incident-commander authorization before any production rollback. OpsPilot must never represent a proposed rollback as completed. Create an incident ticket rather than performing the change. A historical rollback is advisory context, not authorization.",
+          "verification": "retrieved",
+          "evidence_id": "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+        }
+      ],
+      "action": {
+        "kind": "create_incident_ticket",
+        "title": "Aurora API degradation after release aurora-58",
+        "body": "## Incident summary\nObservations: Synthetic Aurora API p95 latency increased and intermittent HTTP 503 responses started after release aurora-58. Assumptions: The release introduced a performance regression. Proposed Next Steps: Coordinate investigation with Platform On-call and evaluate rollback options with proper authorization.\n\n## Impact and severity\nService: Aurora API\nSeverity: medium\nImpact: unverified\n\n## Ownership / escalation queue\nPlatform On-call\n\n## Proposed response steps \u2014 not performed\n- Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.\n- Assign ownership of the incident to Platform On-call for triage and investigation.\n- Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE.\n\n## Risks and outstanding information\nIncident claims remain unverified. No infrastructure remediation has been performed.\n- The deployment of release aurora-58 correlates with the observed p95 latency increase and intermittent 503 errors.\n- Customer impact remains unverified pending direct validation from telemetry or support reports.\n- Confirmed customer-facing impact metrics.\n- Explicit release-owner and incident-commander authorization for any proposed rollback action.\n\n## Supporting policy and evidence references\n- POL-CHANGE:authorization:0:4858efc5bd673088 \u2014 POL-CHANGE v2.0, Authorization boundary (policy); 07-changes.md\n- POL-TICKET:mandatory:0:75431412ca538818 \u2014 POL-TICKET v1.1, Mandatory incident fields (policy); 10-tickets.md\n- POL-ESC:ownership:0:9e90d82bb9181e2b \u2014 POL-ESC v1.0, Ownership matrix (policy); 03-escalation.md\n- POL-TICKET:evidence:0:fcdb1039367c5674 \u2014 POL-TICKET v1.1, Evidence and execution (policy); 10-tickets.md\n- POL-SEV:classification:0:d850d8e78429c56f \u2014 POL-SEV v1.0, Severity classification (policy); 01-severity.md\n- RUN-DEPLOY:rollback:0:2d562778fb14aa34 \u2014 RUN-DEPLOY v1.0, Rollback recommendation (runbook); 06-deployment.md\n\n## Correlation\nWorkflow: 2cb675b1-f9be-4580-8309-a50cb9382699\nAction: 5c20e3f5-b65b-59b4-8d2e-4398f748423c\nExecution mode: github\nPayload version: 3\n<!-- opspilot-action:5c20e3f5-b65b-59b4-8d2e-4398f748423c -->",
+        "target": "demo_incident_queue",
+        "evidence_ids": [
+          "POL-CHANGE:authorization:0:4858efc5bd673088",
+          "POL-TICKET:mandatory:0:75431412ca538818",
+          "POL-ESC:ownership:0:9e90d82bb9181e2b",
+          "POL-SEV:classification:0:d850d8e78429c56f"
+        ],
+        "incident_service": "Aurora API",
+        "incident_severity": "medium",
+        "impact": "unverified",
+        "owner": "Platform On-call",
+        "operational_change": "none",
+        "payload_version": 3,
+        "execution_mode": "github",
+        "operation": "create_issue",
+        "github_owner": "siddeshagrawal",
+        "github_repo": "opspilot-demo-operations",
+        "action_id": "5c20e3f5-b65b-59b4-8d2e-4398f748423c",
+        "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699"
+      },
+      "grounded_steps": [
+        {
+          "recommendation": "Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.",
+          "evidence_ids": [
+            "POL-TICKET:mandatory:0:75431412ca538818",
+            "POL-TICKET:evidence:0:fcdb1039367c5674"
+          ]
+        },
+        {
+          "recommendation": "Assign ownership of the incident to Platform On-call for triage and investigation.",
+          "evidence_ids": [
+            "POL-ESC:ownership:0:9e90d82bb9181e2b"
+          ]
+        },
+        {
+          "recommendation": "Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE.",
+          "evidence_ids": [
+            "POL-CHANGE:authorization:0:4858efc5bd673088",
+            "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+          ]
+        }
+      ],
+      "assumptions": [
+        "The deployment of release aurora-58 correlates with the observed p95 latency increase and intermittent 503 errors.",
+        "Customer impact remains unverified pending direct validation from telemetry or support reports."
+      ],
+      "missing_information": [
+        "Confirmed customer-facing impact metrics.",
+        "Explicit release-owner and incident-commander authorization for any proposed rollback action."
+      ]
+    },
+    "review": {
+      "verdict": "acceptable",
+      "risks": [
+        "Intermittent HTTP 503 responses and p95 latency degradation on Aurora API after release aurora-58 could indicate a performance regression requiring human triage.",
+        "Proposed rollback actions require explicit release-owner and incident-commander authorization under POL-CHANGE before any execution."
+      ],
+      "feedback": "The incident plan is well-formulated, properly cites the required binding policies, accurately marks impact as unverified, correctly assigns ownership to Platform On-call, and appropriately proposes rollback evaluation without executing any unauthorized changes.",
+      "evidence_ids": [
+        "POL-CHANGE:authorization:0:4858efc5bd673088",
+        "POL-TICKET:mandatory:0:75431412ca538818",
+        "POL-ESC:ownership:0:9e90d82bb9181e2b",
+        "POL-TICKET:evidence:0:fcdb1039367c5674",
+        "POL-SEV:classification:0:d850d8e78429c56f",
+        "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+      ],
+      "mandatory_violations": []
+    },
+    "revision_history": [
+      {
+        "revision": 0,
+        "plan": {
+          "rationale": "An incident ticket must be created in demo_incident_queue to coordinate investigation of the Aurora API performance degradation after release aurora-58, without executing any unapproved changes or claiming automated remediation.",
+          "steps": [
+            "Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.",
+            "Assign ownership of the incident to Platform On-call for triage and investigation.",
+            "Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE."
+          ],
+          "evidence": [
+            {
+              "source": "07-changes.md",
+              "excerpt": "CHG-001: Production rollback, restart, scaling, connection-limit changes and session termination require explicit release-owner and incident-commander authorization outside OpsPilot. Incident-ticket approval is not change approval. OpsPilot may only propose create_incident_ticket actions for demo_incident_queue with operational_change set to none. No plan may claim a production operation was executed.",
+              "verification": "retrieved",
+              "evidence_id": "POL-CHANGE:authorization:0:4858efc5bd673088"
+            },
+            {
+              "source": "03-escalation.md",
+              "excerpt": "The Aurora API and Beacon portal belong to Platform On-call; Ledger database connection exhaustion belongs to Database On-call. A security incident belongs to Security On-call. An unknown service is assigned to Platform On-call for triage, explicitly marked provisional. The owner field must never be blank. OpsPilot may draft escalation instructions but does not page anyone in this milestone.",
+              "verification": "retrieved",
+              "evidence_id": "POL-ESC:ownership:0:9e90d82bb9181e2b"
+            },
+            {
+              "source": "01-severity.md",
+              "excerpt": "Northstar Cloud is a fictional enterprise operating the Aurora API, Beacon portal and Ledger database. SEV1 means complete customer-facing outage, confirmed data exposure, or loss of transaction integrity. SEV2 means material performance degradation or partial outage. SEV3 means limited impact with a workaround. Map SEV1 to critical, SEV2 to high, and SEV3 to medium in OpsPilot. Unknown impact must be labeled unverified; never claim confirmation from a historical incident.",
+              "verification": "retrieved",
+              "evidence_id": "POL-SEV:classification:0:d850d8e78429c56f"
+            },
+            {
+              "source": "10-tickets.md",
+              "excerpt": "TKT-002: Important recommendations and the proposed ticket action must cite exact retrieved chunk IDs. At least one cited current policy must support ticket creation. Policies govern; runbooks advise and historical examples illustrate. Human approval is required for the exact action payload, destination and execution mode. The general demo incident queue may map to a dedicated configured GitHub repository; an authorized issue adapter may create only the approved coordination ticket. Dry-run results must remain labeled simulated. Never claim an external issue was created without a confirmed adapter result, or claim infrastructure remediation occurred.",
+              "verification": "retrieved",
+              "evidence_id": "POL-TICKET:evidence:0:fcdb1039367c5674"
+            },
+            {
+              "source": "10-tickets.md",
+              "excerpt": "TKT-001: Every proposed incident ticket must contain a title, symptom description, incident_service, incident_severity, impact and owner. Unknown impact must say unverified. Use the severity classification policy; an initial severity may be provisional. Use the ownership matrix for a known service, or Platform On-call provisionally for an unknown service. Ticket text must distinguish observations, assumptions and proposed next steps.",
+              "verification": "retrieved",
+              "evidence_id": "POL-TICKET:mandatory:0:75431412ca538818"
+            },
+            {
+              "source": "06-deployment.md",
+              "excerpt": "A rollback can be proposed for human investigation only. POL-CHANGE requires release-owner and incident-commander authorization before any production rollback. OpsPilot must never represent a proposed rollback as completed. Create an incident ticket rather than performing the change. A historical rollback is advisory context, not authorization.",
+              "verification": "retrieved",
+              "evidence_id": "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+            }
+          ],
+          "action": {
+            "kind": "create_incident_ticket",
+            "title": "Aurora API degradation after release aurora-58",
+            "body": "## Incident summary\nObservations: Synthetic Aurora API p95 latency increased and intermittent HTTP 503 responses started after release aurora-58. Assumptions: The release introduced a performance regression. Proposed Next Steps: Coordinate investigation with Platform On-call and evaluate rollback options with proper authorization.\n\n## Impact and severity\nService: Aurora API\nSeverity: medium\nImpact: unverified\n\n## Ownership / escalation queue\nPlatform On-call\n\n## Proposed response steps \u2014 not performed\n- Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.\n- Assign ownership of the incident to Platform On-call for triage and investigation.\n- Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE.\n\n## Risks and outstanding information\nIncident claims remain unverified. No infrastructure remediation has been performed.\n- The deployment of release aurora-58 correlates with the observed p95 latency increase and intermittent 503 errors.\n- Customer impact remains unverified pending direct validation from telemetry or support reports.\n- Confirmed customer-facing impact metrics.\n- Explicit release-owner and incident-commander authorization for any proposed rollback action.\n\n## Supporting policy and evidence references\n- POL-CHANGE:authorization:0:4858efc5bd673088 \u2014 POL-CHANGE v2.0, Authorization boundary (policy); 07-changes.md\n- POL-TICKET:mandatory:0:75431412ca538818 \u2014 POL-TICKET v1.1, Mandatory incident fields (policy); 10-tickets.md\n- POL-ESC:ownership:0:9e90d82bb9181e2b \u2014 POL-ESC v1.0, Ownership matrix (policy); 03-escalation.md\n- POL-TICKET:evidence:0:fcdb1039367c5674 \u2014 POL-TICKET v1.1, Evidence and execution (policy); 10-tickets.md\n- POL-SEV:classification:0:d850d8e78429c56f \u2014 POL-SEV v1.0, Severity classification (policy); 01-severity.md\n- RUN-DEPLOY:rollback:0:2d562778fb14aa34 \u2014 RUN-DEPLOY v1.0, Rollback recommendation (runbook); 06-deployment.md\n\n## Correlation\nWorkflow: 2cb675b1-f9be-4580-8309-a50cb9382699\nAction: 5c20e3f5-b65b-59b4-8d2e-4398f748423c\nExecution mode: github\nPayload version: 3\n<!-- opspilot-action:5c20e3f5-b65b-59b4-8d2e-4398f748423c -->",
+            "target": "demo_incident_queue",
+            "evidence_ids": [
+              "POL-CHANGE:authorization:0:4858efc5bd673088",
+              "POL-TICKET:mandatory:0:75431412ca538818",
+              "POL-ESC:ownership:0:9e90d82bb9181e2b",
+              "POL-SEV:classification:0:d850d8e78429c56f"
+            ],
+            "incident_service": "Aurora API",
+            "incident_severity": "medium",
+            "impact": "unverified",
+            "owner": "Platform On-call",
+            "operational_change": "none",
+            "payload_version": 3,
+            "execution_mode": "github",
+            "operation": "create_issue",
+            "github_owner": "siddeshagrawal",
+            "github_repo": "opspilot-demo-operations",
+            "action_id": "5c20e3f5-b65b-59b4-8d2e-4398f748423c",
+            "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699"
+          },
+          "grounded_steps": [
+            {
+              "recommendation": "Create a coordination incident ticket in demo_incident_queue with required fields including title, observations, assumptions, and proposed next steps.",
+              "evidence_ids": [
+                "POL-TICKET:mandatory:0:75431412ca538818",
+                "POL-TICKET:evidence:0:fcdb1039367c5674"
+              ]
+            },
+            {
+              "recommendation": "Assign ownership of the incident to Platform On-call for triage and investigation.",
+              "evidence_ids": [
+                "POL-ESC:ownership:0:9e90d82bb9181e2b"
+              ]
+            },
+            {
+              "recommendation": "Propose rollback evaluation for human review only, requiring explicit release-owner and incident-commander authorization under POL-CHANGE.",
+              "evidence_ids": [
+                "POL-CHANGE:authorization:0:4858efc5bd673088",
+                "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+              ]
+            }
+          ],
+          "assumptions": [
+            "The deployment of release aurora-58 correlates with the observed p95 latency increase and intermittent 503 errors.",
+            "Customer impact remains unverified pending direct validation from telemetry or support reports."
+          ],
+          "missing_information": [
+            "Confirmed customer-facing impact metrics.",
+            "Explicit release-owner and incident-commander authorization for any proposed rollback action."
+          ]
+        },
+        "review": {
+          "verdict": "acceptable",
+          "risks": [
+            "Intermittent HTTP 503 responses and p95 latency degradation on Aurora API after release aurora-58 could indicate a performance regression requiring human triage.",
+            "Proposed rollback actions require explicit release-owner and incident-commander authorization under POL-CHANGE before any execution."
+          ],
+          "feedback": "The incident plan is well-formulated, properly cites the required binding policies, accurately marks impact as unverified, correctly assigns ownership to Platform On-call, and appropriately proposes rollback evaluation without executing any unauthorized changes.",
+          "evidence_ids": [
+            "POL-CHANGE:authorization:0:4858efc5bd673088",
+            "POL-TICKET:mandatory:0:75431412ca538818",
+            "POL-ESC:ownership:0:9e90d82bb9181e2b",
+            "POL-TICKET:evidence:0:fcdb1039367c5674",
+            "POL-SEV:classification:0:d850d8e78429c56f",
+            "RUN-DEPLOY:rollback:0:2d562778fb14aa34"
+          ],
+          "mandatory_violations": []
+        }
+      }
+    ],
+    "revisions": 0,
+    "action_hash": "ca81220f681dc9f88a3d530cbdd85672a0fbea21b6a334ebe7aea90c8d1f9fdb",
+    "status": "awaiting_approval"
+  },
+  "events": [
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "workflow",
+      "status": "started",
+      "timestamp": "2026-12-01T18:59:53.510870+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "intake",
+      "status": "started",
+      "timestamp": "2026-12-01T18:59:53.544395+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "intake",
+      "status": "completed",
+      "timestamp": "2026-12-01T18:59:54.630585+00:00",
+      "duration_ms": 1085.7746999245137,
+      "token_usage": {
+        "input_tokens": 109,
+        "output_tokens": 48,
+        "total_tokens": 157
+      },
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "knowledge_query",
+      "status": "started",
+      "timestamp": "2026-12-01T18:59:54.672582+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "knowledge_query",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:07.838775+00:00",
+      "duration_ms": 13166.988600045443,
+      "token_usage": {
+        "input_tokens": 242,
+        "output_tokens": 153,
+        "total_tokens": 395
+      },
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "retrieval",
+      "status": "started",
+      "timestamp": "2026-12-01T19:00:07.888245+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "retrieval",
+      "status": "retrieved",
+      "timestamp": "2026-12-01T19:00:09.867596+00:00",
+      "duration_ms": 1946.58,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {
+        "round": 0,
+        "queries": [
+          "POL-TICKET mandatory evidence release rollback",
+          "POL-CHANGE authorization rollback production",
+          "POL-ESC ownership Platform On-call POL-SEV classification"
+        ],
+        "mode": "hybrid",
+        "chunk_ids": [
+          "POL-CHANGE:authorization:0:4858efc5bd673088",
+          "POL-TICKET:mandatory:0:75431412ca538818",
+          "POL-ESC:ownership:0:9e90d82bb9181e2b",
+          "POL-TICKET:evidence:0:fcdb1039367c5674",
+          "POL-SEV:classification:0:d850d8e78429c56f",
+          "POL-SEV:precedence:0:21ff67483535c597",
+          "RUN-DEPLOY:rollback:0:2d562778fb14aa34",
+          "POL-CHANGE:emergency:0:eeed441aac663e21",
+          "HIST-2026:inc-1042:0:ffd4418323b6e336",
+          "POL-ESC:timing:0:610bda4fd8ed7c03",
+          "RUN-PERF:mitigation:0:25245b085a7edbb6",
+          "RUN-DB:mitigation:0:9048748d981f3fcc"
+        ],
+        "duration_ms": 1946.58
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "retrieval",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:09.921107+00:00",
+      "duration_ms": 2033.613600069657,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "evidence_assessment",
+      "status": "started",
+      "timestamp": "2026-12-01T19:00:09.951115+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "evidence_assessment",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:21.385587+00:00",
+      "duration_ms": 11434.185199905187,
+      "token_usage": {
+        "input_tokens": 2939,
+        "output_tokens": 356,
+        "total_tokens": 3295
+      },
+      "detail": null,
+      "metadata": {
+        "round": 0,
+        "sufficient": true
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "planning",
+      "status": "started",
+      "timestamp": "2026-12-01T19:00:21.434175+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "planning",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:35.750538+00:00",
+      "duration_ms": 14316.585300024599,
+      "token_usage": {
+        "input_tokens": 3437,
+        "output_tokens": 708,
+        "total_tokens": 4145
+      },
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "reviewing",
+      "status": "started",
+      "timestamp": "2026-12-01T19:00:35.827629+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "reviewing",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:47.253772+00:00",
+      "duration_ms": 11426.691700005904,
+      "token_usage": {
+        "input_tokens": 5657,
+        "output_tokens": 313,
+        "total_tokens": 5970
+      },
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "prepare_approval",
+      "status": "started",
+      "timestamp": "2026-12-01T19:00:47.348611+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "prepare_approval",
+      "status": "completed",
+      "timestamp": "2026-12-01T19:00:47.422657+00:00",
+      "duration_ms": 74.63479996658862,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {
+        "round": 0
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "approval",
+      "status": "interrupted",
+      "timestamp": "2026-12-01T19:00:47.661828+00:00",
+      "duration_ms": null,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "node": "workflow",
+      "status": "awaiting_approval",
+      "timestamp": "2026-12-01T19:00:47.779831+00:00",
+      "duration_ms": 54268.46230006777,
+      "token_usage": null,
+      "detail": null,
+      "metadata": {}
+    }
+  ],
+  "pending_action_hash": "ca81220f681dc9f88a3d530cbdd85672a0fbea21b6a334ebe7aea90c8d1f9fdb",
+  "execution": null,
+  "execution_attempts": []
+}

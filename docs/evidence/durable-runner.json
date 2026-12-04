@@ -1,0 +1,240 @@
+{
+  "mode": "slow_deterministic_dry_run",
+  "workflow_id": "1794fcfc-56a3-4b7c-8842-760bef614c3d",
+  "submission_http": 202,
+  "submission_ms": 579.65,
+  "progress_samples": [
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 141.01
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 11.02
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 20.82
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 20.35
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 20.25
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 23.01
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 21.09
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 20.69
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 11.71
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 23.05
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 11.57
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 12.42
+    },
+    {
+      "status": "running",
+      "cursor": 80,
+      "latency_ms": 17.98
+    },
+    {
+      "status": "running",
+      "cursor": 81,
+      "latency_ms": 978.05
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 13.52
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 23.55
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 23.04
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 21.92
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 19.84
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 13.29
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 14.74
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 16.01
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 18.4
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 11.94
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 16.14
+    },
+    {
+      "status": "running",
+      "cursor": 82,
+      "latency_ms": 12.71
+    },
+    {
+      "status": "running",
+      "cursor": 84,
+      "latency_ms": 91.32
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 87.77
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 15.89
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 23.71
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 22.39
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 20.87
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 19.56
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 22.41
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 21.8
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 19.44
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 19.03
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 24.68
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 25.02
+    },
+    {
+      "status": "running",
+      "cursor": 87,
+      "latency_ms": 15.57
+    },
+    {
+      "status": "running",
+      "cursor": 89,
+      "latency_ms": 165.65
+    }
+  ],
+  "after_crash": {
+    "status": "interrupted",
+    "recovery": {
+      "eligible": true,
+      "attempts": 0,
+      "limit": 2,
+      "reason": "ProcessInterrupted"
+    }
+  },
+  "native_approval_restored": true,
+  "intake_completed_count": 1,
+  "terminal_status": "completed",
+  "execution": {
+    "action_id": "f0443900-02fd-558a-9830-7de125910763",
+    "mode": "dry_run",
+    "status": "simulated",
+    "message": "SIMULATED: approved action recorded locally; no external action performed.",
+    "issue_id": null,
+    "issue_number": null,
+    "issue_url": null,
+    "failure_category": null,
+    "http_status": null,
+    "operator_review_required": false
+  },
+  "duplicate_decision_http": 409,
+  "external_writes": 0,
+  "live_model_calls": 0
+}

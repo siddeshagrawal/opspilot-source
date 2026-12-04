@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-04T08:15:19.3102398Z",
+  "repository": "siddeshagrawal/opspilot-demo-operations",
+  "private": true,
+  "issues_enabled": true,
+  "repository_size_kib": 0,
+  "root_contents_http": 200,
+  "root_content_names": [
+    "README.md"
+  ],
+  "issues_returned": 1,
+  "issue_number": 1,
+  "issue_id": 6737976687,
+  "issue_state": "open",
+  "issue_url": "https://github.com/siddeshagrawal/opspilot-demo-operations/issues/1",
+  "title": "Aurora API degradation after release aurora-58",
+  "title_matches_recorded_receipt": true,
+  "body_sha256": "eea01d5639cdf879e477898a618faf8e0b73e0930baac0beb755babcbf3f8724",
+  "body_matches_recorded_receipt": true,
+  "action_marker_count": 1,
+  "historical_create_http": 201,
+  "readback_http": 200,
+  "new_issues_created": 0,
+  "interpretation": "Git source contents and issue-tracker contents are separate. An empty Code tab does not imply no issues."
+}

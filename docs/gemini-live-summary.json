@@ -1,0 +1,119 @@
+{
+  "account_tier": "Free_user_confirmed_billing_disabled",
+  "paid_api_calls": 0,
+  "openai_calls": 0,
+  "github_writes": 0,
+  "model_metadata_reads": 5,
+  "selected_chat_model": "gemini-3.5-flash-lite",
+  "embedding_identity": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+  "chat_attempts": 14,
+  "chat_successes": 8,
+  "chat_attempts_by_model": {
+    "gemini-2.5-flash-lite": 1,
+    "gemini-3.5-flash-lite": 8,
+    "gemini-4-hydrogen": 5
+  },
+  "chat_attempts_by_role": {
+    "intake": 1,
+    "knowledge_assess": 4,
+    "knowledge_query": 2,
+    "planner": 6,
+    "reviewer": 1
+  },
+  "known_chat_usage": {
+    "input_tokens": 30991,
+    "output_tokens": 9382,
+    "total_tokens": 40373
+  },
+  "chat_attempts_without_usage": 4,
+  "embedding_sdk_operations_completed": 34,
+  "embedding_wrapper_failures_before_dispatch": 1,
+  "embedding_token_usage": null,
+  "workflow_id": "580eb514-6e33-4c9c-8d88-babe838525ff",
+  "workflow_status": "completed",
+  "live_contracts_verified": [
+    "Classification",
+    "KnowledgeQueries",
+    "EvidenceAssessment",
+    "ExecutionPlan",
+    "RiskReview"
+  ],
+  "approval_interrupt": "verified_native",
+  "approval_restart_resume": "verified_actual_server_restart",
+  "dry_run_execution_records": 1,
+  "evaluation": {
+    "semantic": {
+      "recall_at_5": 0.972222,
+      "mrr_at_5": 1.0,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 3
+    },
+    "keyword": {
+      "recall_at_5": 0.888889,
+      "mrr_at_5": 0.833333,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 0
+    },
+    "hybrid": {
+      "recall_at_5": 0.972222,
+      "mrr_at_5": 0.891667,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 3
+    }
+  },
+  "latency": {
+    "semantic": {
+      "mean_ms": 728.25,
+      "median_ms": 751.9,
+      "max_ms": 908.53,
+      "includes_quota_pacing": true
+    },
+    "keyword": {
+      "mean_ms": 2.96,
+      "median_ms": 2.7,
+      "max_ms": 4.94,
+      "includes_quota_pacing": true
+    },
+    "hybrid": {
+      "mean_ms": 761.43,
+      "median_ms": 754.14,
+      "max_ms": 955.58,
+      "includes_quota_pacing": true
+    }
+  },
+  "tests": {
+    "passed": 113,
+    "duration_seconds": 214.65,
+    "original_73_regressions_preserved": true
+  },
+  "conservative_chat_attempts_remaining": 6,
+  "index_status": {
+    "ready": true,
+    "documents": 12,
+    "chunks": 24,
+    "embedding_provider": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+    "fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3"
+  },
+  "retrieved_evidence_provenance_verified": true,
+  "actual_retrieval_queries": [
+    "POL-TICKET mandatory evidence POL-SEV classification POL-ESC ownership",
+    "POL-CHANGE authorization approval production rollback",
+    "Aurora API runbook p95 latency HTTP 503 deployment"
+  ],
+  "incident_classification": {
+    "category": "performance",
+    "severity": "medium",
+    "summary": "Aurora API is experiencing elevated p95 latency and intermittent HTTP 503 responses following release aurora-57, with unverified customer impact and no authorized rollback yet."
+  },
+  "retrieved_chunks": 12,
+  "checkpoint_recovery": "native_approval_survived_actual_backend_stop_and_restart_then_authenticated_dry_run_resume",
+  "current_evidence": "docs/gemini-35-verification.json",
+  "chat_successes_definition": "Provider wrapper completed; earlier responses may subsequently fail graph validation. Final workflow succeeded.",
+  "current_model_calls": 8,
+  "current_model_usage": {
+    "input_tokens": 29991,
+    "output_tokens": 8397,
+    "total_tokens": 38388
+  },
+  "estimated_expenditure_usd": 0
+}

@@ -1,0 +1,764 @@
+{
+  "embedding_provider": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+  "semantic_quality_verified": true,
+  "dataset_sha256": "67589452332444efcc8336b063c0808ebf764fc941193718198415372d6cb02c",
+  "index": {
+    "ready": true,
+    "documents": 12,
+    "chunks": 24,
+    "embedding_provider": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+    "fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3"
+  },
+  "answerable_queries": 12,
+  "unsupported_queries": 3,
+  "unsupported_assessment": "Two-content-token lexical abstention baseline; not Knowledge Agent or live semantic validation",
+  "modes": {
+    "semantic": {
+      "recall_at_5": 0.972222,
+      "mrr_at_5": 1.0,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 3,
+      "details": [
+        {
+          "id": "q01",
+          "results": [
+            "POL-TICKET/mandatory",
+            "POL-TICKET/evidence",
+            "POL-SEC/restricted",
+            "POL-SEC/queue",
+            "RUN-TRIAGE/evidence"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "results": [
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "RUN-DEPLOY/rollback",
+            "HIST-2026/inc-1042",
+            "RUN-DB/mitigation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "results": [
+            "RUN-DB/connections",
+            "RUN-DB/mitigation",
+            "HIST-2026/inc-1091",
+            "HIST-2026/inc-1042",
+            "POL-SEC/queue"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "results": [
+            "RUN-PERF/latency",
+            "RUN-TRIAGE/initial",
+            "POL-COMMS/cadence",
+            "POL-ESC/timing",
+            "RUN-DB/mitigation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "results": [
+            "RUN-DEPLOY/rollback",
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "RUN-PERF/mitigation",
+            "RUN-DEPLOY/correlation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q06",
+          "results": [
+            "RUN-DB/mitigation",
+            "RUN-DB/connections",
+            "RUN-PERF/mitigation",
+            "POL-ESC/ownership",
+            "POL-CHANGE/emergency"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q07",
+          "results": [
+            "POL-SEC/queue",
+            "POL-SEC/restricted",
+            "POL-ESC/timing",
+            "POL-TICKET/evidence",
+            "POL-SEV/classification"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "results": [
+            "HIST-2026/inc-1042",
+            "RUN-DEPLOY/correlation",
+            "RUN-DEPLOY/rollback",
+            "RUN-TRIAGE/initial",
+            "RUN-PERF/mitigation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "results": [
+            "POL-COMMS/cadence",
+            "POL-COMMS/audience",
+            "POL-ESC/timing",
+            "POL-PIR/timeline",
+            "RUN-TRIAGE/initial"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q10",
+          "results": [
+            "RUN-TRIAGE/initial",
+            "POL-SEV/classification",
+            "POL-TICKET/mandatory",
+            "POL-SEV/precedence",
+            "POL-ESC/ownership"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "results": [
+            "POL-PIR/timeline",
+            "POL-PIR/learning",
+            "POL-ESC/timing",
+            "POL-COMMS/cadence",
+            "POL-COMMS/audience"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "RUN-DEPLOY/rollback",
+            "POL-SEV/precedence"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "results": [
+            "RUN-TRIAGE/evidence",
+            "POL-SEV/classification",
+            "HIST-2026/inc-1091",
+            "POL-TICKET/evidence",
+            "RUN-PERF/mitigation"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        },
+        {
+          "id": "q14",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-PIR/learning",
+            "HIST-2026/inc-1042",
+            "POL-SEC/restricted",
+            "POL-SEV/precedence"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        },
+        {
+          "id": "q15",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-CHANGE/authorization",
+            "HIST-2026/inc-1042",
+            "POL-CHANGE/emergency",
+            "RUN-PERF/mitigation"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        }
+      ]
+    },
+    "keyword": {
+      "recall_at_5": 0.888889,
+      "mrr_at_5": 0.833333,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 0,
+      "details": [
+        {
+          "id": "q01",
+          "results": [
+            "POL-TICKET/mandatory",
+            "POL-TICKET/evidence",
+            "RUN-TRIAGE/evidence",
+            "POL-CHANGE/emergency",
+            "POL-CHANGE/authorization"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "results": [
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "RUN-DEPLOY/rollback",
+            "HIST-2026/inc-1042",
+            "POL-SEC/restricted"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "results": [
+            "RUN-DB/connections",
+            "HIST-2026/inc-1091",
+            "RUN-DB/mitigation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "results": [
+            "RUN-PERF/latency",
+            "RUN-DEPLOY/correlation",
+            "POL-COMMS/cadence",
+            "RUN-TRIAGE/initial",
+            "POL-TICKET/mandatory"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "results": [
+            "RUN-PERF/mitigation",
+            "RUN-DEPLOY/rollback",
+            "POL-CHANGE/authorization",
+            "RUN-DEPLOY/correlation",
+            "HIST-2026/inc-1091"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.5
+        },
+        {
+          "id": "q06",
+          "results": [
+            "RUN-DB/connections",
+            "RUN-DB/mitigation",
+            "RUN-PERF/mitigation",
+            "POL-ESC/ownership",
+            "HIST-2026/inc-1091"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 0.5
+        },
+        {
+          "id": "q07",
+          "results": [
+            "POL-SEC/queue",
+            "POL-TICKET/evidence",
+            "POL-SEC/restricted",
+            "POL-COMMS/audience",
+            "POL-ESC/timing"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "results": [
+            "HIST-2026/inc-1042",
+            "RUN-DEPLOY/correlation",
+            "RUN-DEPLOY/rollback",
+            "RUN-TRIAGE/initial",
+            "POL-CHANGE/emergency"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "results": [
+            "RUN-TRIAGE/initial",
+            "POL-SEV/classification",
+            "RUN-DEPLOY/correlation",
+            "RUN-DEPLOY/rollback",
+            "POL-SEC/queue"
+          ],
+          "recall_at_5": 0.0,
+          "reciprocal_rank_at_5": 0.0
+        },
+        {
+          "id": "q10",
+          "results": [
+            "RUN-TRIAGE/initial",
+            "POL-SEV/precedence",
+            "POL-SEV/classification",
+            "POL-TICKET/mandatory",
+            "POL-ESC/ownership"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "results": [
+            "POL-PIR/timeline",
+            "POL-PIR/learning",
+            "RUN-DB/mitigation",
+            "RUN-DEPLOY/correlation",
+            "RUN-DEPLOY/rollback"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-CHANGE/authorization",
+            "POL-SEV/precedence",
+            "POL-CHANGE/emergency",
+            "HIST-2026/inc-1042"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "results": [],
+          "baseline_abstained": true,
+          "raw_hits": 0
+        },
+        {
+          "id": "q14",
+          "results": [],
+          "baseline_abstained": true,
+          "raw_hits": 0
+        },
+        {
+          "id": "q15",
+          "results": [],
+          "baseline_abstained": true,
+          "raw_hits": 0
+        }
+      ]
+    },
+    "hybrid": {
+      "recall_at_5": 0.972222,
+      "mrr_at_5": 0.891667,
+      "unsupported_baseline_abstained": 3,
+      "unsupported_raw_nonempty": 3,
+      "details": [
+        {
+          "id": "q01",
+          "results": [
+            "POL-TICKET/mandatory",
+            "POL-TICKET/evidence",
+            "RUN-TRIAGE/evidence",
+            "POL-SEC/restricted",
+            "POL-CHANGE/emergency"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q02",
+          "results": [
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "RUN-DEPLOY/rollback",
+            "HIST-2026/inc-1042",
+            "RUN-DB/mitigation"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q03",
+          "results": [
+            "RUN-DB/connections",
+            "HIST-2026/inc-1091",
+            "RUN-DB/mitigation",
+            "HIST-2026/inc-1042",
+            "POL-SEC/queue"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q04",
+          "results": [
+            "RUN-PERF/latency",
+            "RUN-TRIAGE/initial",
+            "POL-COMMS/cadence",
+            "RUN-DEPLOY/correlation",
+            "POL-ESC/timing"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q05",
+          "results": [
+            "RUN-DEPLOY/rollback",
+            "RUN-PERF/mitigation",
+            "POL-CHANGE/authorization",
+            "RUN-DEPLOY/correlation",
+            "HIST-2026/inc-1042"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q06",
+          "results": [
+            "RUN-DB/connections",
+            "RUN-DB/mitigation",
+            "RUN-PERF/mitigation",
+            "POL-ESC/ownership",
+            "HIST-2026/inc-1091"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 0.5
+        },
+        {
+          "id": "q07",
+          "results": [
+            "POL-SEC/queue",
+            "POL-SEC/restricted",
+            "POL-TICKET/evidence",
+            "POL-ESC/timing",
+            "POL-CHANGE/authorization"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q08",
+          "results": [
+            "HIST-2026/inc-1042",
+            "RUN-DEPLOY/correlation",
+            "RUN-DEPLOY/rollback",
+            "RUN-TRIAGE/initial",
+            "HIST-2026/inc-1091"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q09",
+          "results": [
+            "RUN-TRIAGE/initial",
+            "POL-SEV/classification",
+            "POL-COMMS/audience",
+            "RUN-DEPLOY/correlation",
+            "POL-COMMS/cadence"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.2
+        },
+        {
+          "id": "q10",
+          "results": [
+            "RUN-TRIAGE/initial",
+            "POL-SEV/classification",
+            "POL-SEV/precedence",
+            "POL-TICKET/mandatory",
+            "POL-ESC/ownership"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q11",
+          "results": [
+            "POL-PIR/timeline",
+            "POL-PIR/learning",
+            "RUN-DEPLOY/correlation",
+            "POL-COMMS/audience",
+            "POL-TICKET/mandatory"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q12",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-CHANGE/authorization",
+            "POL-CHANGE/emergency",
+            "POL-SEV/precedence",
+            "HIST-2026/inc-1042"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0
+        },
+        {
+          "id": "q13",
+          "results": [
+            "RUN-TRIAGE/evidence",
+            "POL-SEV/classification",
+            "HIST-2026/inc-1091",
+            "POL-TICKET/evidence",
+            "RUN-PERF/mitigation"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        },
+        {
+          "id": "q14",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-PIR/learning",
+            "HIST-2026/inc-1042",
+            "POL-SEC/restricted",
+            "POL-SEV/precedence"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        },
+        {
+          "id": "q15",
+          "results": [
+            "HIST-2026/inc-1091",
+            "POL-CHANGE/authorization",
+            "HIST-2026/inc-1042",
+            "POL-CHANGE/emergency",
+            "RUN-PERF/mitigation"
+          ],
+          "baseline_abstained": true,
+          "raw_hits": 5
+        }
+      ]
+    }
+  },
+  "ingestion": {
+    "ready": true,
+    "documents": 12,
+    "chunks": 24,
+    "embedding_provider": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+    "fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3",
+    "embedded_chunks": 24,
+    "removed_chunks": 0,
+    "duration_ms": 3464.91
+  },
+  "idempotent_ingestion": {
+    "ready": true,
+    "documents": 12,
+    "chunks": 24,
+    "embedding_provider": "gemini:gemini-embedding-001:768:retrieval-l2-v1",
+    "fingerprint": "340c8fabf97528194428e7f09932cc4cd8ef25e44dd5c0dcb8c9247c2a85e5d3",
+    "embedded_chunks": 0,
+    "removed_chunks": 0,
+    "duration_ms": 106.77
+  },
+  "persistent_reconstruction": true,
+  "retrieval_latency": [
+    {
+      "mode": "semantic",
+      "duration_ms": 467.44
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 696.21
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 751.9
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 763.89
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 728.85
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 752.87
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 809.62
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 694.84
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 755.68
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 749.12
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 761.35
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 769.88
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 908.53
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 586.56
+    },
+    {
+      "mode": "semantic",
+      "duration_ms": 726.99
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.67
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.94
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 4.94
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.69
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.45
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.42
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.2
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 3.18
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 3.11
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.64
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.64
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.7
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 2.76
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 3.91
+    },
+    {
+      "mode": "keyword",
+      "duration_ms": 3.2
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 712.77
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 744.47
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 756.27
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 740.45
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 754.14
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 955.58
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 542.99
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 745.55
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 772.72
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 743.74
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 749.09
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 754.17
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 932.25
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 754.36
+    },
+    {
+      "mode": "hybrid",
+      "duration_ms": 762.85
+    }
+  ]
+}

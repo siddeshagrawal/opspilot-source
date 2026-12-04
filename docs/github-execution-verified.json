@@ -1,0 +1,56 @@
+{
+  "verified_at_utc": "2026-12-02T07:08:16.814239+00:00",
+  "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+  "action_id": "5c20e3f5-b65b-59b4-8d2e-4398f748423c",
+  "destination": "siddeshagrawal/opspilot-demo-operations",
+  "terminal_status": "succeeded",
+  "execution_mode": "github",
+  "issue_id": 6737976687,
+  "issue_number": 1,
+  "issue_url": "https://github.com/siddeshagrawal/opspilot-demo-operations/issues/1",
+  "title": "Aurora API degradation after release aurora-58",
+  "github_read_http_status": 200,
+  "title_exact_match": true,
+  "body_exact_match": true,
+  "canonical_action_matches_approved": true,
+  "action_hash": "ca81220f681dc9f88a3d530cbdd85672a0fbea21b6a334ebe7aea90c8d1f9fdb",
+  "body_sha256": "eea01d5639cdf879e477898a618faf8e0b73e0930baac0beb755babcbf3f8724",
+  "correlation_marker_exactly_once": true,
+  "workflow_correlation_present": true,
+  "action_correlation_present": true,
+  "execution_result": {
+    "action_id": "5c20e3f5-b65b-59b4-8d2e-4398f748423c",
+    "mode": "github",
+    "status": "succeeded",
+    "message": "GitHub incident coordination issue confirmed. No infrastructure remediation was performed.",
+    "issue_id": 6737976687,
+    "issue_number": 1,
+    "issue_url": "https://github.com/siddeshagrawal/opspilot-demo-operations/issues/1",
+    "failure_category": null,
+    "http_status": 201,
+    "operator_review_required": false
+  },
+  "execution_attempts": [
+    {
+      "id": 1,
+      "action_id": "5c20e3f5-b65b-59b4-8d2e-4398f748423c",
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "operation": "create_issue",
+      "started_at": "2026-12-02T05:48:31.501744+00:00",
+      "finished_at": "2026-12-02T05:48:34.046898+00:00",
+      "duration_ms": 2495.3266999218613,
+      "http_status": 201,
+      "failure_category": null,
+      "retry_after": null
+    }
+  ],
+  "external_requests_this_verification": [
+    {
+      "method": "GET",
+      "resource": "existing issue #1",
+      "status": 200
+    }
+  ],
+  "new_external_writes": 0,
+  "live_model_calls": 0
+}

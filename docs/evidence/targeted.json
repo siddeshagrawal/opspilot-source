@@ -1,0 +1,9 @@
+{
+  "tests": 49,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 230.8,
+  "baseline_full_suite": "200 passed in 559.95s (7B), not repeated",
+  "earlier_editing_error": "Initial collection failed on a new Windows-1252 dash; corrected to UTF-8 before successful run"
+}

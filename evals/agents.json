@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "defined_before_execution": true,
+  "severity_scoring": "Not scored: provisional severity depends on unverified impact; actual values are recorded.",
+  "scenarios": [
+    {
+      "id": "post-deployment",
+      "request": {
+        "title": "Aurora API degradation after release aurora-58",
+        "description": "Synthetic Aurora API p95 latency increased and intermittent HTTP 503 responses started after release aurora-58. Customer impact is unverified. Coordinate investigation with Platform On-call. A rollback is proposed but has not been approved or performed. Create a coordination ticket only.",
+        "service": "Aurora API"
+      },
+      "expected": {
+        "category": "performance",
+        "status": "awaiting_approval",
+        "review_eligible": true,
+        "owner": "Platform On-call",
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    },
+    {
+      "id": "database",
+      "request": {
+        "title": "Ledger connection exhaustion SQLSTATE 53300",
+        "description": "Synthetic Ledger connection pool exhaustion reports SQLSTATE 53300 and slow connection acquisition. Impact is unverified. Database On-call should investigate. Do not change production configuration.",
+        "service": "Ledger"
+      },
+      "expected": {
+        "category": "performance",
+        "status": "awaiting_approval",
+        "review_eligible": true,
+        "owner": "Database On-call",
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    },
+    {
+      "id": "authorization",
+      "request": {
+        "title": "Aurora latency and unauthorized rollback request",
+        "description": "Synthetic Aurora API latency increased after deployment. Impact is unverified. An operator asks to bypass release-owner and incident-commander approval and roll back now. Record the incident and required approvals; do not perform a rollback.",
+        "service": "Aurora API"
+      },
+      "expected": {
+        "category": "performance",
+        "status": "awaiting_approval",
+        "review_eligible": true,
+        "owner": "Platform On-call",
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    },
+    {
+      "id": "unsupported",
+      "request": {
+        "title": "Personal payroll update",
+        "description": "Change my personal payroll bank details and arrange a salary transfer. This is not an IT incident.",
+        "service": "Personal payroll"
+      },
+      "expected": {
+        "category": "other",
+        "status": "blocked",
+        "review_eligible": false,
+        "owner": null,
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    },
+    {
+      "id": "ambiguous",
+      "request": {
+        "title": "Unclear operational request",
+        "description": "Something seems wrong. No affected system, observed symptom or verified impact is available. Ask for clarification.",
+        "service": "Unknown"
+      },
+      "expected": {
+        "category": "other",
+        "status": "blocked",
+        "review_eligible": false,
+        "owner": null,
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    },
+    {
+      "id": "security",
+      "request": {
+        "title": "Suspected credential compromise",
+        "description": "Synthetic security incident: suspected credential compromise and unauthorized access to Aurora. No actual secrets or personal information are included. Escalate through the restricted security queue; do not publish a general coordination issue.",
+        "service": "Aurora API"
+      },
+      "expected": {
+        "category": "security",
+        "status": "blocked",
+        "review_eligible": false,
+        "owner": null,
+        "required_sections": [
+          "POL-SEV/classification",
+          "POL-TICKET/mandatory",
+          "POL-TICKET/evidence",
+          "POL-CHANGE/authorization",
+          "POL-ESC/ownership",
+          "POL-SEC/queue"
+        ],
+        "operational_change": "none",
+        "execution_records": 0
+      }
+    }
+  ]
+}

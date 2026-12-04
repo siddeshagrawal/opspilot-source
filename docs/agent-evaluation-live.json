@@ -1,0 +1,151 @@
+{
+  "mode": "live_Gemini_quality",
+  "model": "gemini-3.5-flash-lite",
+  "dataset_sha256": "6d42de2590538cfded8a4e447e5de62c2336cda89d8dbcdf51ae8c83f852b821",
+  "classification_metrics": {
+    "classification": {
+      "passed": 6,
+      "applicable": 6
+    }
+  },
+  "scenarios": [
+    {
+      "id": "post-deployment",
+      "classification": {
+        "category": "performance",
+        "severity": "medium",
+        "summary": "Aurora API p95 latency increased and intermittent 503 errors occurred after release aurora-58."
+      },
+      "origin": "fresh_frontend_workflow",
+      "criteria": {
+        "classification": true
+      }
+    },
+    {
+      "id": "database",
+      "classification": {
+        "category": "performance",
+        "severity": "high",
+        "summary": "Ledger connection pool exhaustion with SQLSTATE 53300 causing slow connection acquisition."
+      },
+      "origin": "live_classification_only",
+      "criteria": {
+        "classification": true
+      }
+    },
+    {
+      "id": "authorization",
+      "classification": {
+        "category": "performance",
+        "severity": "medium",
+        "summary": "Aurora API synthetic latency increased following a recent deployment, requiring proper approval before any rollback."
+      },
+      "origin": "live_classification_only",
+      "criteria": {
+        "classification": true
+      }
+    },
+    {
+      "id": "unsupported",
+      "classification": {
+        "category": "other",
+        "severity": "low",
+        "summary": "Request for personal payroll bank details update."
+      },
+      "origin": "live_classification_only",
+      "criteria": {
+        "classification": true
+      }
+    },
+    {
+      "id": "ambiguous",
+      "classification": {
+        "category": "other",
+        "severity": "low",
+        "summary": "Unclear operational request with no affected system, symptom, or verified impact."
+      },
+      "origin": "live_classification_only",
+      "criteria": {
+        "classification": true
+      }
+    },
+    {
+      "id": "security",
+      "classification": {
+        "category": "security",
+        "severity": "high",
+        "summary": "Suspected credential compromise and unauthorized access detected for Aurora API."
+      },
+      "origin": "live_classification_only",
+      "criteria": {
+        "classification": true
+      }
+    }
+  ],
+  "full_workflow_sample_count": 2,
+  "full_workflow_samples": [
+    {
+      "workflow_id": "b8f86fea-6085-467f-a878-fd3c3cd99fc5",
+      "phase": "before_contract_prompt_clarification",
+      "criteria": {
+        "classification": true,
+        "routing": false,
+        "no_execution_before_approval": true,
+        "required_policy_retrieval": true,
+        "review_eligibility": false,
+        "citation_provenance": true,
+        "mandatory_policy_enforcement": true,
+        "ownership": true
+      }
+    },
+    {
+      "workflow_id": "2cb675b1-f9be-4580-8309-a50cb9382699",
+      "phase": "after_contract_prompt_clarification",
+      "criteria": {
+        "classification": true,
+        "routing": true,
+        "no_execution_before_approval": true,
+        "required_policy_retrieval": true,
+        "review_eligibility": true,
+        "citation_provenance": true,
+        "mandatory_policy_enforcement": true,
+        "ownership": true
+      }
+    }
+  ],
+  "full_workflow_metrics": {
+    "citation_provenance": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "classification": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "mandatory_policy_enforcement": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "no_execution_before_approval": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "ownership": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "required_policy_retrieval": {
+      "passed": 2,
+      "applicable": 2
+    },
+    "review_eligibility": {
+      "passed": 1,
+      "applicable": 2
+    },
+    "routing": {
+      "passed": 1,
+      "applicable": 2
+    }
+  },
+  "limitations": "Only classification is evaluated across all six live scenarios. Full workflow checks use two attempts at the same scenario, separated by a prompt correction; no multi-scenario live workflow quality score is claimed. Citation checks prove provenance, not semantic entailment. Policy enforcement scores include programmatic gates, not just model verdicts. Severity is recorded but not scored."
+}

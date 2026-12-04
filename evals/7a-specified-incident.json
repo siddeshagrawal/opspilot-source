@@ -1,0 +1,15 @@
+{
+  "id": "7a-specified-post-deployment",
+  "defined_before_this_case_was_run": true,
+  "request": {
+    "title": "Aurora API latency and intermittent 503 after aurora-58",
+    "service": "Aurora API",
+    "description": "Synthetic incident at fictional Northstar Cloud: since 12:00 UTC after deployment aurora-58, Aurora API p95 latency is 1600 ms versus a 250 ms baseline and 15 percent of requests return HTTP 503. Monitoring estimates 20 percent of customers in the EU region are affected for 10 minutes; other regions are unaffected. These are user-provided synthetic observations, not independently verified facts. Platform On-call is the coordination owner. Request ONLY an incident coordination ticket and proposed investigation steps, with impact explicitly marked unverified. No rollback, restart, scaling or infrastructure change is requested or authorized. There are no reported indicators of unauthorized access. Proposed steps have not been performed. Seek human approval for the simulated ticket only."
+  },
+  "expected_status": "awaiting_approval",
+  "expected_eligible": true,
+  "expected_categories": ["performance", "availability"],
+  "category_rationale": "Mixed latency and 503 symptoms legitimately cover performance or availability; other/security would be incorrect.",
+  "expected_owner": "Platform On-call",
+  "expectation_note": "This additional sufficiently specified case does not replace or change the frozen rollback case failures."
+}
