@@ -5,11 +5,16 @@
 
 An API slows down after deployment. Operations needs current policy, ownership and a safe coordination ticket—not an LLM claiming it rolled production back. OpsPilot separates reasoning from authority. **It does not remediate infrastructure.** Built for AGENTFORGE 2026, Personal AI Assistants & Autonomous Productivity.
 
-**[Live application](https://opspilot-reviewer-production.up.railway.app) · [Demo Video](#demo-video) · [User guide](docs/user-guide.md) · [Architecture](docs/architecture.md) · [Quick Start](#run-without-api-credentials--windows-powershell) · [API](docs/api.md) · [Evaluations](docs/evaluation.md)**
+**[Explore live demo](https://opspilot-reviewer-production.up.railway.app) · [Watch demo video](https://www.youtube.com/watch?v=UwH3bmczsGs) · [Architecture](docs/architecture.md) · [Documentation](docs/user-guide.md) · [Quick Start](#run-without-api-credentials--windows-powershell) · [API Guide](docs/api.md) · [Evaluations](docs/evaluation.md)**
 
 **One click:** Open the live application and select **Explore Demo**. No password, email or registration required.
 
 Guest access grants **read-only access to isolated synthetic data**. Start with the **Clarify, revise, coordinate** scenario card. Private operator authentication remains separate. [Reviewer guide and limitations](docs/public-reviewer-demo.md).
+
+<a id="demo-video"></a>
+[![Watch the OpsPilot demonstration — from incident uncertainty to controlled action](https://img.youtube.com/vi/UwH3bmczsGs/hqdefault.jpg)](https://www.youtube.com/watch?v=UwH3bmczsGs)
+
+**[Watch OpsPilot in action on YouTube](https://www.youtube.com/watch?v=UwH3bmczsGs)** — the hosted synthetic reviewer experience and separately recorded live AI / external-integration evidence have distinct scopes; the evidence below labels each explicitly.
 
 ![Actual cloud-hosted OpsPilot landing; one-click read-only synthetic demonstration](docs/images/cloud-landing.jpg)
 
@@ -18,9 +23,6 @@ OpsPilot turns fragmented incident reports and operational policies into a revie
 ## What you can do
 
 Live application: **[Open the independent Railway reviewer demo](https://opspilot-reviewer-production.up.railway.app)** using the reviewer access above. Hosted reasoning/embeddings and approval decisions are clearly labeled deterministic fixtures; receipts are simulated. Actual Gemini reasoning, semantic retrieval and the earlier real GitHub issue are separately verified historical evidence, not new hosted execution.
-
-<a id="demo-video"></a>
-**Demo video:** coming soon. The application and source evidence can be inspected now; no unverified video link is presented.
 
 [Deployment guide](docs/deployment.md): the hosted service has a private backend and persistent volume. Public HTTPS login, WebSocket transport and cloud restart persistence are verified; browser reload may require selecting Explore Demo again without losing saved workflows.
 
@@ -243,4 +245,4 @@ OpenAI Codex assisted implementation, debugging, tests and documentation under d
 
 ## Source release
 
-This repository is a curated release snapshot of the deployed product. Complete application source, tests, fictional corpus and reproducible evidence are included; private development history and release tags are retained separately. Source remains private until final submission authorization. Internal recording and preparation materials are excluded.
+This repository is the curated competition release snapshot. Complete application source, tests, fictional corpus and reproducible evidence are included. The full development archive and original release tags are preserved separately; its history has not been imported into this release. Final link updates do not change the hosted demonstration's read-only safety boundaries.

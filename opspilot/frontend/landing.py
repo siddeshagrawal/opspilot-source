@@ -22,7 +22,7 @@ def render_landing():
     st.caption('Recorded engineering evidence, not a production reliability score. Hosted scenarios below use deterministic reasoning and synthetic data.')
     scenario_cards(False)
     st.markdown('[Architecture](https://github.com/siddeshagrawal/opspilot-source/blob/main/docs/architecture.md) · [Evaluations](https://github.com/siddeshagrawal/opspilot-source/blob/main/docs/evaluation.md) · [Source](https://github.com/siddeshagrawal/opspilot-source)')
-    st.caption('Source is private pending final submission authorization. Demo video coming soon.')
+    st.markdown('[Watch the OpsPilot demo video](https://www.youtube.com/watch?v=UwH3bmczsGs)')
     return entered
 
 def scenario_cards(interactive=True):
