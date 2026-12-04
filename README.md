@@ -3,7 +3,7 @@
 
 **Agentic IT incident coordination: evidence-backed plans, independent risk review, durable human decisions and authorized execution.**
 
-An API slows down after deployment. Operations needs current policy, ownership and a safe coordination ticket—not an LLM claiming it rolled production back. OpsPilot separates reasoning from authority. **It does not remediate infrastructure.** Built for AGENTFORGE 2026, Personal AI Assistants & Autonomous Productivity.
+Incident responders must reconcile incomplete reports, locate policies and runbooks, coordinate ownership and obtain approvals. OpsPilot brings that manual coordination into an evidence-grounded response plan and ticket, subject to human authorization of the exact action. **It does not remediate infrastructure.** Built for AGENTFORGE 2026, Personal AI Assistants & Autonomous Productivity.
 
 **[Explore live demo](https://opspilot-reviewer-production.up.railway.app) · [Watch demo video](https://www.youtube.com/watch?v=UwH3bmczsGs) · [Architecture](docs/architecture.md) · [Documentation](docs/user-guide.md) · [Quick Start](#run-without-api-credentials--windows-powershell) · [API Guide](docs/api.md) · [Evaluations](docs/evaluation.md)**
 
